@@ -3,7 +3,7 @@ A Python-based learning analytics framework for analysing digital learning perfo
 
 ## Author  
 
-**Ashmita Ghosh**  
+** Ashmita Ghosh **  
 
 ## Overview  
 
