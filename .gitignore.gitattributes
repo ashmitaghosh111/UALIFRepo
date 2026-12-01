@@ -1,0 +1,47 @@
+
+# ==============================
+# Python virtual environments
+# ==============================
+ualif_env/
+venv/
+.venv/
+env/
+
+# ==============================
+# Python cache files
+# ==============================
+__pycache__/
+*.py[cod]
+*$py.class
+
+# ==============================
+# Jupyter
+# ==============================
+.ipynb_checkpoints/
+
+# ==============================
+# IDE and editor files
+# ==============================
+.vscode/
+.idea/
+
+# ==============================
+# Temporary and backup files
+# ==============================
+*.bak
+*.tmp
+*.log
+.DS_Store
+Thumbs.db
+
+# ==============================
+# Raw and archived datasets
+# Keep original data locally
+# ==============================
+dataset/raw/
+dataset/zip/
+
+# ==============================
+# Temporary generated files
+# ==============================
+*.temp
