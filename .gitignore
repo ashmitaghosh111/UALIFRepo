@@ -26,3 +26,4 @@ __pycache__/
 # IDE files
 .vscode/
 .idea/
+dataset/zip/
