@@ -1,0 +1,4 @@
+assessment_type,records,raw_mean,raw_std,percentile_mean,percentile_std
+CMA,70527,81.03,17.84,50.05,27.58
+Exam,4959,65.57,20.58,50.06,28.85
+TMA,98253,72.56,18.43,50.05,28.78

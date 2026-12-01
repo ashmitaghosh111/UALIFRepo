@@ -1,0 +1,5 @@
+feature,available_contexts,missing_contexts,availability_percentage
+relative_score_std,23301,2519,90.24
+mean_absolute_change,23285,2535,90.18
+change_std,21385,4435,82.82
+directional_consistency_percentage,21385,4435,82.82

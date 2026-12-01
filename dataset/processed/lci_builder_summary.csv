@@ -1,0 +1,9 @@
+metric,value
+Total learner contexts,32593.0
+Eligible learner contexts,23285.0
+Unscored learner contexts,9308.0
+Mean LCI score,49.95275928709469
+Median LCI score,49.13180741910024
+LCI standard deviation,27.103759053937026
+Minimum LCI score,0.0
+Maximum LCI score,99.94182664339732

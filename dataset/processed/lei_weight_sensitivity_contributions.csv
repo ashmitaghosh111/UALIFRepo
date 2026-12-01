@@ -1,0 +1,6 @@
+scenario,volume_weight_percentage,breadth_weight_percentage,evenness_weight_percentage
+Scenario A - Volume Emphasis,50.0,30.0,20.0
+Scenario B - Balanced Volume Breadth,40.0,40.0,20.0
+Scenario C - Evenness Emphasis,40.0,30.0,30.0
+Scenario D - Equal Weight,33.33333333333333,33.33333333333333,33.33333333333333
+Scenario E - Strong Volume Emphasis,60.0,25.0,15.0

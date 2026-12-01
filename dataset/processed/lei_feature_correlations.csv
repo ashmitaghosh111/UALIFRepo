@@ -1,0 +1,16 @@
+Feature_1,Feature_2,Spearman_Correlation,P_Value,Sample_Size
+active_activity_types,total_activity_types,0.9999999999999998,0.0,29228
+active_activity_types,total_activity_clicks,0.7756974486496742,0.0,29228
+active_activity_types,total_activity_interactions,0.7726261236946017,0.0,29228
+active_activity_types,activity_entropy,0.7482502032807562,0.0,29228
+active_activity_types,normalized_activity_diversity,-0.48850691031129145,0.0,29228
+total_activity_clicks,total_activity_types,0.7756974486496742,0.0,29228
+total_activity_clicks,total_activity_interactions,0.9717395878292484,0.0,29228
+total_activity_interactions,total_activity_types,0.7726261236946016,0.0,29228
+activity_entropy,total_activity_types,0.7482502032807562,0.0,29228
+activity_entropy,total_activity_clicks,0.4861279856067023,0.0,29228
+activity_entropy,total_activity_interactions,0.4926034547994905,0.0,29228
+activity_entropy,normalized_activity_diversity,0.11766785865557271,1.2989925837690475e-90,29228
+normalized_activity_diversity,total_activity_types,-0.48850691031129145,0.0,29228
+normalized_activity_diversity,total_activity_clicks,-0.5161130462473482,0.0,29228
+normalized_activity_diversity,total_activity_interactions,-0.5014998127302542,0.0,29228

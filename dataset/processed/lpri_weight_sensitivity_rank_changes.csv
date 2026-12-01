@@ -1,0 +1,6 @@
+weight_combination,mean_absolute_rank_difference,median_absolute_rank_difference,maximum_rank_difference
+lpri_50_50,0.0,0.0,0.0
+lpri_60_40,499.03853168108486,382.0,2188.5
+lpri_70_30,983.0442366144493,766.0,4307.0
+lpri_40_60,506.1973345803133,387.0,2382.0
+lpri_30_70,1001.106990881459,770.0,4638.0

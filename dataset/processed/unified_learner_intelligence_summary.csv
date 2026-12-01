@@ -1,0 +1,5 @@
+index,available_records,missing_records,coverage_percentage,mean_score,median_score
+LPI_score,25820,6773,79.22,46.42,46.71
+LPrI_score,21385,11208,65.61,50.0,50.08
+LEI_score,29228,3365,89.68,59.98,61.34
+LCI_score,23285,9308,71.44,49.95,49.13

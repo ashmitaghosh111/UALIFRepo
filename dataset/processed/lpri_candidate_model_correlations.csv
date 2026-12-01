@@ -1,0 +1,4 @@
+model_1,model_2,spearman_correlation,p_value
+single_primary_lpri,equal_weight_lpri,0.8869490069303447,0.0
+single_primary_lpri,pca_lpri,0.8932415919928035,0.0
+equal_weight_lpri,pca_lpri,0.9953432374937898,0.0

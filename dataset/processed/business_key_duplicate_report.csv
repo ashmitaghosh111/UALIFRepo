@@ -1,0 +1,7 @@
+Dataset,Business_Key,Duplicate_Records
+student_info,"id_student, code_module, code_presentation",0
+student_assessment,"id_student, id_assessment",0
+assessments,id_assessment,0
+vle,id_site,0
+student_registration,"id_student, code_module, code_presentation",0
+courses,"code_module, code_presentation",0

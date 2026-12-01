@@ -1,0 +1,19 @@
+assessment_type_combination,feature_1,feature_2,observations,spearman_correlation,p_value
+CMA,net_progression_change,improvement_percentage,52,0.56094987430262,1.5215625492743442e-05
+CMA,net_progression_change,progression_slope_per_day,52,0.9652522837872449,8.387783280355598e-31
+CMA,improvement_percentage,progression_slope_per_day,52,0.5150519200569805,9.349179208545374e-05
+CMA + Exam,net_progression_change,improvement_percentage,295,0.6700849132151838,8.266741733319617e-40
+CMA + Exam,net_progression_change,progression_slope_per_day,295,0.9585537902110104,8.250243902840801e-162
+CMA + Exam,improvement_percentage,progression_slope_per_day,295,0.6482746076794443,1.472468410723653e-36
+TMA,net_progression_change,improvement_percentage,5105,0.6161861353139838,0.0
+TMA,net_progression_change,progression_slope_per_day,5105,0.9235029952708028,0.0
+TMA,improvement_percentage,progression_slope_per_day,5105,0.5855681284518252,0.0
+TMA + CMA,net_progression_change,improvement_percentage,11284,0.5648310748255123,0.0
+TMA + CMA,net_progression_change,progression_slope_per_day,11284,0.8810569852715111,0.0
+TMA + CMA,improvement_percentage,progression_slope_per_day,11284,0.5269202025771743,0.0
+TMA + CMA + Exam,net_progression_change,improvement_percentage,2213,0.5033309416650233,1.8331888300915173e-142
+TMA + CMA + Exam,net_progression_change,progression_slope_per_day,2213,0.8073611369237477,0.0
+TMA + CMA + Exam,improvement_percentage,progression_slope_per_day,2213,0.4321721413602976,2.14963305792892e-101
+TMA + Exam,net_progression_change,improvement_percentage,2436,0.5500855468697257,9.769770296950978e-193
+TMA + Exam,net_progression_change,progression_slope_per_day,2436,0.8486518816689625,0.0
+TMA + Exam,improvement_percentage,progression_slope_per_day,2436,0.4868813514202147,3.281527171906707e-145

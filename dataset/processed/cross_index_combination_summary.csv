@@ -1,0 +1,9 @@
+available_indices,learner_context_count,percentage
+LPI + LPrI + LEI + LCI,21359,65.53
+LEI,3458,10.61
+NO_INDEX_AVAILABLE,3315,10.17
+LPI + LEI,2521,7.73
+LPI + LEI + LCI,1890,5.8
+LPI + LPrI + LCI,26,0.08
+LPI,14,0.04
+LPI + LCI,10,0.03
