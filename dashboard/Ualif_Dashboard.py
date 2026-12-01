@@ -1,3 +1,4 @@
+
 import streamlit as st
 import pandas as pd
 import plotly.express as px
@@ -29,127 +30,369 @@ st.set_page_config(
 
 
 # ============================================================
-# 3. THEME SELECTION AND DYNAMIC STYLING
+# 3. THEME CONFIGURATION
 # ============================================================
 
-# The selected theme is stored in Streamlit session state and remains
-# selected while the user navigates or interacts with the dashboard.
 theme_choice = st.sidebar.radio(
-    "Dashboard appearance",
+    "Dashboard Appearance",
     ["Dark", "Light"],
     horizontal=True,
     key="ualif_theme"
 )
 
 if theme_choice == "Dark":
+
     THEME = {
-        "app_bg": "#0E1117",
-        "sidebar_bg": "#171E2B",
-        "card_bg": "#1C2638",
+        "app_bg": "#0B1120",
+        "sidebar_bg": "#111827",
+        "card_bg": "#1E293B",
+        "input_bg": "#1E293B",
         "border": "#334155",
-        "text": "#F1F5F9",
+        "text": "#E2E8F0",
         "heading": "#F8FAFC",
         "muted": "#CBD5E1",
         "subtle": "#94A3B8",
         "metric_value": "#FFFFFF",
-        "alert_bg": "#1C2638",
-        "plotly_template": "plotly_dark",
+        "alert_bg": "#1E293B",
+        "hover_bg": "#334155",
+        "table_header": "#334155",
+        "plotly_template": "plotly_dark"
     }
+
 else:
+
     THEME = {
-        "app_bg": "#F7F9FC",
+        "app_bg": "#F1F5F9",
         "sidebar_bg": "#FFFFFF",
         "card_bg": "#FFFFFF",
-        "border": "#D9E1EC",
-        "text": "#243247",
-        "heading": "#142238",
+        "input_bg": "#FFFFFF",
+        "border": "#CBD5E1",
+        "text": "#1E293B",
+        "heading": "#0F172A",
         "muted": "#475569",
         "subtle": "#64748B",
-        "metric_value": "#142238",
-        "alert_bg": "#EEF4FA",
-        "plotly_template": "plotly_white",
+        "metric_value": "#0F172A",
+        "alert_bg": "#E2EAF4",
+        "hover_bg": "#E2E8F0",
+        "table_header": "#E2E8F0",
+        "plotly_template": "plotly_white"
     }
+
+
+# ============================================================
+# 4. GLOBAL DYNAMIC CSS
+# ============================================================
 
 st.markdown(f"""
 <style>
-.stApp {{
-    background-color: {THEME["app_bg"]};
+
+/* ==========================================================
+   GLOBAL APPLICATION
+   ========================================================== */
+
+.stApp,
+[data-testid="stAppViewContainer"],
+[data-testid="stMain"],
+[data-testid="stMainBlockContainer"] {{
+    background-color: {THEME["app_bg"]} !important;
+    color: {THEME["text"]} !important;
+}}
+
+html,
+body {{
+    background-color: {THEME["app_bg"]} !important;
+    color: {THEME["text"]} !important;
+}}
+
+[data-testid="stVerticalBlock"] {{
     color: {THEME["text"]};
 }}
-[data-testid="stAppViewContainer"] {{
-    background-color: {THEME["app_bg"]};
-}}
+
+
+/* ==========================================================
+   SIDEBAR
+   ========================================================== */
+
 section[data-testid="stSidebar"] {{
-    background-color: {THEME["sidebar_bg"]};
+    background-color: {THEME["sidebar_bg"]} !important;
     border-right: 1px solid {THEME["border"]};
 }}
+
 section[data-testid="stSidebar"] > div {{
-    background-color: {THEME["sidebar_bg"]};
+    background-color: {THEME["sidebar_bg"]} !important;
 }}
+
 section[data-testid="stSidebar"] * {{
     color: {THEME["text"]};
 }}
-h1, h2, h3, h4 {{
+
+
+/* ==========================================================
+   HEADINGS AND TEXT
+   ========================================================== */
+
+h1, h2, h3, h4, h5, h6 {{
     color: {THEME["heading"]} !important;
 }}
-p, label, span, li {{
+
+p, li, label {{
     color: {THEME["text"]};
 }}
+
+.stMarkdown {{
+    color: {THEME["text"]} !important;
+}}
+
+[data-testid="stCaptionContainer"] {{
+    color: {THEME["subtle"]} !important;
+}}
+
+.subtitle {{
+    color: {THEME["subtle"]} !important;
+    font-size: 15px;
+    line-height: 1.7;
+}}
+
+
+/* ==========================================================
+   METRIC CARDS
+   ========================================================== */
+
 div[data-testid="stMetric"] {{
-    background-color: {THEME["card_bg"]};
-    border: 1px solid {THEME["border"]};
+    background-color: {THEME["card_bg"]} !important;
+    border: 1px solid {THEME["border"]} !important;
     padding: 20px 18px;
     border-radius: 12px;
     box-shadow: 0 4px 12px rgba(0,0,0,0.10);
 }}
+
 div[data-testid="stMetricLabel"],
 div[data-testid="stMetricLabel"] p {{
     color: {THEME["muted"]} !important;
     font-size: 14px !important;
 }}
-div[data-testid="stMetricValue"] {{
+
+div[data-testid="stMetricValue"],
+div[data-testid="stMetricValue"] * {{
     color: {THEME["metric_value"]} !important;
     font-size: 30px !important;
     font-weight: 700 !important;
 }}
+
 div[data-testid="stMetricDelta"] {{
+    color: {THEME["subtle"]} !important;
     font-size: 12px !important;
 }}
-.subtitle {{
-    color: {THEME["subtle"]};
-    font-size: 15px;
-    line-height: 1.6;
+
+
+/* ==========================================================
+   INPUTS
+   ========================================================== */
+
+.stTextInput input,
+.stTextArea textarea,
+.stNumberInput input,
+.stDateInput input {{
+    background-color: {THEME["input_bg"]} !important;
+    color: {THEME["text"]} !important;
+    border: 1px solid {THEME["border"]} !important;
 }}
+
+div[data-baseweb="select"] > div {{
+    background-color: {THEME["input_bg"]} !important;
+    border-color: {THEME["border"]} !important;
+    color: {THEME["text"]} !important;
+}}
+
+div[data-baseweb="select"] * {{
+    color: {THEME["text"]} !important;
+}}
+
+div[data-baseweb="popover"],
+div[data-baseweb="menu"] {{
+    background-color: {THEME["card_bg"]} !important;
+}}
+
+div[role="option"] {{
+    background-color: {THEME["card_bg"]} !important;
+    color: {THEME["text"]} !important;
+}}
+
+div[role="option"]:hover {{
+    background-color: {THEME["hover_bg"]} !important;
+}}
+
+
+/* ==========================================================
+   RADIO BUTTONS AND CHECKBOXES
+   ========================================================== */
+
+div[data-testid="stRadio"],
+div[data-testid="stCheckbox"] {{
+    color: {THEME["text"]} !important;
+}}
+
+div[data-testid="stRadio"] label,
+div[data-testid="stCheckbox"] label {{
+    color: {THEME["text"]} !important;
+}}
+
+
+/* ==========================================================
+   EXPANDERS
+   ========================================================== */
+
+details {{
+    background-color: {THEME["card_bg"]} !important;
+    border: 1px solid {THEME["border"]} !important;
+    border-radius: 10px !important;
+}}
+
+details summary {{
+    color: {THEME["heading"]} !important;
+}}
+
+details > div {{
+    background-color: {THEME["card_bg"]} !important;
+}}
+
+
+/* ==========================================================
+   DATAFRAMES AND TABLES
+   ========================================================== */
+
+[data-testid="stDataFrame"],
+[data-testid="stTable"] {{
+    background-color: {THEME["card_bg"]} !important;
+    border: 1px solid {THEME["border"]} !important;
+    border-radius: 10px;
+    overflow: hidden;
+}}
+
+
+/* ==========================================================
+   ALERTS
+   ========================================================== */
+
+div[data-testid="stAlert"] {{
+    background-color: {THEME["alert_bg"]} !important;
+    border: 1px solid {THEME["border"]} !important;
+    border-radius: 10px;
+}}
+
+div[data-testid="stAlert"] p,
+div[data-testid="stAlert"] span {{
+    color: {THEME["text"]} !important;
+}}
+
+
+/* ==========================================================
+   BUTTONS
+   ========================================================== */
+
+.stButton button {{
+    background-color: {THEME["card_bg"]} !important;
+    color: {THEME["text"]} !important;
+    border: 1px solid {THEME["border"]} !important;
+    border-radius: 8px;
+}}
+
+.stButton button:hover {{
+    background-color: {THEME["hover_bg"]} !important;
+    border-color: {THEME["subtle"]} !important;
+}}
+
+
+/* ==========================================================
+   DIVIDERS
+   ========================================================== */
+
 hr {{
-    border-color: {THEME["border"]};
+    border-color: {THEME["border"]} !important;
     margin-top: 25px;
     margin-bottom: 25px;
 }}
-div[data-testid="stAlert"] {{
-    background-color: {THEME["alert_bg"]};
-    border: 1px solid {THEME["border"]};
-    border-radius: 10px;
-}}
+
+
+/* ==========================================================
+   STREAMLIT HEADER
+   ========================================================== */
+
 header[data-testid="stHeader"],
 div[data-testid="stToolbar"],
 div[data-testid="stDecoration"],
 .stAppHeader {{
     background-color: {THEME["app_bg"]} !important;
 }}
+
 header[data-testid="stHeader"] button {{
     color: {THEME["text"]} !important;
 }}
-/* Keep form controls readable in both themes. */
-.stTextInput input, .stTextArea textarea, .stNumberInput input {{
-    color: {THEME["text"]} !important;
+
+
+/* ==========================================================
+   PLOTLY CHART CONTAINERS
+   ========================================================== */
+
+div[data-testid="stPlotlyChart"] {{
+    background-color: {THEME["app_bg"]} !important;
+    border-radius: 10px;
 }}
+
+
+/* ==========================================================
+   FOOTER
+   ========================================================== */
+
+footer {{
+    visibility: hidden;
+}}
+
 </style>
 """, unsafe_allow_html=True)
 
 
 # ============================================================
+# 5. COMMON PLOTLY THEME FUNCTION
+# ============================================================
 
-# 4. LOAD DATASETS
+def apply_chart_theme(fig, height=420):
+
+    fig.update_layout(
+        template=THEME["plotly_template"],
+        paper_bgcolor=THEME["app_bg"],
+        plot_bgcolor=THEME["card_bg"],
+        font=dict(
+            color=THEME["text"],
+            family="Arial",
+            size=13
+        ),
+        title_font=dict(
+            color=THEME["heading"],
+            size=18
+        ),
+        legend=dict(
+            font=dict(color=THEME["text"])
+        ),
+        height=height,
+        margin=dict(l=35, r=25, t=65, b=40)
+    )
+
+    fig.update_xaxes(
+        gridcolor=THEME["border"],
+        zerolinecolor=THEME["border"]
+    )
+
+    fig.update_yaxes(
+        gridcolor=THEME["border"],
+        zerolinecolor=THEME["border"]
+    )
+
+    return fig
+
+
+# ============================================================
+# 6. LOAD DATASETS
 # ============================================================
 
 @st.cache_data
@@ -158,7 +401,11 @@ def load_csv(file_path):
     if not file_path.exists():
         return None
 
-    return pd.read_csv(file_path)
+    try:
+        return pd.read_csv(file_path)
+
+    except Exception as error:
+        return str(error)
 
 
 intelligence = load_csv(INTELLIGENCE_FILE)
@@ -167,13 +414,18 @@ recommendation_data = load_csv(RECOMMENDATION_FILE)
 
 
 # ============================================================
-# 5. DATA VALIDATION
+# 7. DATA VALIDATION
 # ============================================================
 
 if intelligence is None:
 
     st.error("Unified learner intelligence dataset was not found.")
     st.code(str(INTELLIGENCE_FILE))
+    st.stop()
+
+if isinstance(intelligence, str):
+
+    st.error(f"Error loading intelligence dataset: {intelligence}")
     st.stop()
 
 
@@ -197,7 +449,7 @@ if missing_columns:
 
 
 # ============================================================
-# 6. INDEX CONFIGURATION
+# 8. INDEX CONFIGURATION
 # ============================================================
 
 index_columns = {
@@ -227,11 +479,14 @@ all_four_available = intelligence[
 
 
 # ============================================================
-# 7. SIDEBAR NAVIGATION
+# 9. SIDEBAR NAVIGATION
 # ============================================================
 
-st.sidebar.markdown("""
-<h2 style="color:{THEME["heading"]};">🎓 UALIF Navigation</h2>
+st.sidebar.markdown(f"""
+<h2 style="color:{THEME["heading"]};">
+🎓 UALIF Navigation
+</h2>
+
 <p style="color:{THEME["subtle"]};font-size:13px;">
 Unified Adaptive Learning Intelligence Framework
 </p>
@@ -266,10 +521,10 @@ st.sidebar.caption(
 
 
 # ============================================================
-# 8. DASHBOARD HEADER
+# 10. DASHBOARD HEADER
 # ============================================================
 
-st.markdown("""
+st.markdown(f"""
 <h1 style="color:{THEME["heading"]};">
 🎓 UALIF Learning Intelligence Dashboard
 </h1>
@@ -284,7 +539,7 @@ st.markdown("---")
 
 
 # ============================================================
-# 9. LEARNER OVERVIEW
+# 11. LEARNER OVERVIEW
 # ============================================================
 
 st.subheader("📊 Learner Intelligence Overview")
@@ -292,13 +547,19 @@ st.subheader("📊 Learner Intelligence Overview")
 col1, col2, col3, col4 = st.columns(4)
 
 with col1:
+
     st.metric(
         "Total Learner Contexts",
         f"{total_learners:,}"
     )
 
 with col2:
-    percentage = all_four_available / total_learners * 100
+
+    percentage = (
+        all_four_available / total_learners * 100
+        if total_learners > 0 else 0
+    )
+
     st.metric(
         "All Four Indices Available",
         f"{all_four_available:,}",
@@ -306,8 +567,13 @@ with col2:
     )
 
 with col3:
+
     engagement_count = index_availability["LEI"]
-    engagement_percentage = engagement_count / total_learners * 100
+
+    engagement_percentage = (
+        engagement_count / total_learners * 100
+        if total_learners > 0 else 0
+    )
 
     st.metric(
         "Engagement Evidence Available",
@@ -316,8 +582,13 @@ with col3:
     )
 
 with col4:
+
     performance_count = index_availability["LPI"]
-    performance_percentage = performance_count / total_learners * 100
+
+    performance_percentage = (
+        performance_count / total_learners * 100
+        if total_learners > 0 else 0
+    )
 
     st.metric(
         "Performance Evidence Available",
@@ -327,16 +598,18 @@ with col4:
 
 
 # ============================================================
-# 10. FOUR ANALYTICAL INDEX CARDS
+# 12. FOUR ANALYTICAL INDEX CARDS
 # ============================================================
 
 st.markdown("---")
+
 st.subheader("🧠 Learning Intelligence Dimensions")
 
 index_cards = st.columns(4)
 
 for (index_name, column), card in zip(
-    index_columns.items(), index_cards
+    index_columns.items(),
+    index_cards
 ):
 
     scores = intelligence[column].dropna()
@@ -344,22 +617,29 @@ for (index_name, column), card in zip(
     with card:
 
         if not scores.empty:
+
             st.metric(
                 label=index_name,
                 value=f"{scores.mean():.2f}",
                 delta=f"{len(scores):,} records available"
             )
+
         else:
-            st.metric(index_name, "N/A")
+
+            st.metric(
+                label=index_name,
+                value="N/A"
+            )
 
         st.caption(index_descriptions[index_name])
 
 
 # ============================================================
-# 11. EVIDENCE COVERAGE ANALYSIS
+# 13. EVIDENCE COVERAGE ANALYSIS
 # ============================================================
 
 st.markdown("---")
+
 st.subheader("📌 Analytical Evidence Coverage")
 
 coverage_data = pd.DataFrame({
@@ -388,26 +668,24 @@ fig_coverage = px.bar(
     title="Evidence Availability Across Analytical Indices",
     color_discrete_map={
         "Available": "#22C55E",
-        "Unavailable": "#475569"
+        "Unavailable": "#64748B"
     }
 )
 
-fig_coverage.update_layout(
-    template=THEME["plotly_template"],
-    paper_bgcolor=THEME["app_bg"],
-    plot_bgcolor=THEME["app_bg"],
-    font_color=THEME["text"],
-    height=420
-)
+fig_coverage = apply_chart_theme(fig_coverage)
 
-st.plotly_chart(fig_coverage, width="stretch")
+st.plotly_chart(
+    fig_coverage,
+    width="stretch"
+)
 
 
 # ============================================================
-# 12. INDEX SCORE DISTRIBUTION
+# 14. INDEX SCORE DISTRIBUTION
 # ============================================================
 
 st.markdown("---")
+
 st.subheader("📈 Analytical Index Distribution")
 
 selected_index = st.selectbox(
@@ -416,6 +694,7 @@ selected_index = st.selectbox(
 )
 
 selected_column = index_columns[selected_index]
+
 index_scores = intelligence[selected_column].dropna()
 
 if not index_scores.empty:
@@ -435,45 +714,50 @@ if not index_scores.empty:
             color_discrete_sequence=["#38BDF8"]
         )
 
-        fig_histogram.update_layout(
-            template=THEME["plotly_template"],
-            paper_bgcolor=THEME["app_bg"],
-            plot_bgcolor=THEME["app_bg"],
-            font_color=THEME["text"],
+        fig_histogram = apply_chart_theme(
+            fig_histogram,
             height=400
         )
 
-        st.plotly_chart(fig_histogram, width="stretch")
+        st.plotly_chart(
+            fig_histogram,
+            width="stretch"
+        )
 
     with chart_col2:
 
         fig_box = px.box(
             y=index_scores,
             title=f"{selected_index} Statistical Distribution",
-            labels={"y": "Index Score"},
+            labels={
+                "y": "Index Score"
+            },
             color_discrete_sequence=["#A78BFA"]
         )
 
-        fig_box.update_layout(
-            template=THEME["plotly_template"],
-            paper_bgcolor=THEME["app_bg"],
-            plot_bgcolor=THEME["app_bg"],
-            font_color=THEME["text"],
+        fig_box = apply_chart_theme(
+            fig_box,
             height=400
         )
 
-        st.plotly_chart(fig_box, width="stretch")
+        st.plotly_chart(
+            fig_box,
+            width="stretch"
+        )
 
 else:
 
-    st.warning("No scores available for the selected index.")
+    st.warning(
+        "No scores available for the selected index."
+    )
 
 
 # ============================================================
-# 13. STATISTICAL SUMMARY
+# 15. STATISTICAL SUMMARY
 # ============================================================
 
 st.markdown("---")
+
 st.subheader("📋 Statistical Summary")
 
 summary_records = []
@@ -485,34 +769,49 @@ for index_name, column in index_columns.items():
     if not scores.empty:
 
         summary_records.append({
+
             "Index": index_name,
+
             "Available Records": len(scores),
+
             "Mean": round(scores.mean(), 2),
+
             "Median": round(scores.median(), 2),
+
             "Standard Deviation": round(scores.std(), 2),
+
             "Minimum": round(scores.min(), 2),
+
             "Maximum": round(scores.max(), 2)
+
         })
 
 summary_df = pd.DataFrame(summary_records)
 
-st.dataframe(
-    summary_df,
-    width="stretch",
-    hide_index=True
-)
+if not summary_df.empty:
+
+    st.dataframe(
+        summary_df,
+        width="stretch",
+        hide_index=True
+    )
+
+else:
+
+    st.warning("No statistical records available.")
 
 
 # ============================================================
-# 14. MULTIDIMENSIONAL EVIDENCE AVAILABILITY
+# 16. MULTIDIMENSIONAL EVIDENCE AVAILABILITY
 # ============================================================
 
 st.markdown("---")
+
 st.subheader("🔍 Multidimensional Evidence Availability")
 
 availability_columns = list(index_columns.values())
 
-intelligence["index_availability_group"] = (
+availability_groups = (
     intelligence[availability_columns]
     .notna()
     .sum(axis=1)
@@ -526,49 +825,58 @@ intelligence["index_availability_group"] = (
 )
 
 availability_summary = (
-    intelligence["index_availability_group"]
+    availability_groups
     .value_counts()
-    .reset_index()
+    .reindex([
+        "No indices available",
+        "One index available",
+        "Two indices available",
+        "Three indices available",
+        "All four indices available"
+    ], fill_value=0)
+    .rename_axis("Evidence Combination")
+    .reset_index(name="Learner Contexts")
 )
 
-availability_summary.columns = [
-    "Evidence Combination",
-    "Learner Contexts"
-]
-
 fig_availability = px.pie(
-    availability_summary,
+    availability_summary[
+        availability_summary["Learner Contexts"] > 0
+    ],
     names="Evidence Combination",
     values="Learner Contexts",
     hole=0.48,
     title="Distribution of Learner Evidence Coverage",
     color_discrete_sequence=[
+        "#64748B",
         "#38BDF8",
         "#A78BFA",
         "#F59E0B",
-        "#22C55E",
-        "#64748B"
+        "#22C55E"
     ]
 )
 
-fig_availability.update_layout(
-    template=THEME["plotly_template"],
-    paper_bgcolor=THEME["app_bg"],
-    font_color=THEME["text"],
+fig_availability = apply_chart_theme(
+    fig_availability,
     height=450
 )
 
-st.plotly_chart(fig_availability, width="stretch")
+st.plotly_chart(
+    fig_availability,
+    width="stretch"
+)
 
 
 # ============================================================
-# 15. RECOMMENDATION ENGINE
+# 17. RECOMMENDATION ENGINE
 # ============================================================
 
 st.markdown("---")
+
 st.subheader("💡 Recommendation Engine Overview")
 
-if recommendation_data is not None:
+if recommendation_data is not None and not isinstance(
+    recommendation_data, str
+):
 
     st.caption(
         "Distribution of recommendations generated by the "
@@ -597,6 +905,7 @@ if recommendation_data is not None:
             recommendation_data[priority_column]
             .fillna("NOT ASSIGNED")
             .astype(str)
+            .str.upper()
             .value_counts()
             .reset_index()
         )
@@ -617,20 +926,23 @@ if recommendation_data is not None:
                 "HIGH": "#EF4444",
                 "MEDIUM": "#F59E0B",
                 "LOW": "#22C55E",
-                "NOT_ASSIGNED": "#64748B"
+                "NOT ASSIGNED": "#64748B"
             }
         )
 
-        fig_priority.update_layout(
-            template=THEME["plotly_template"],
-            paper_bgcolor=THEME["app_bg"],
-            plot_bgcolor=THEME["app_bg"],
-            font_color=THEME["text"],
-            showlegend=False,
+        fig_priority = apply_chart_theme(
+            fig_priority,
             height=400
         )
 
-        st.plotly_chart(fig_priority, width="stretch")
+        fig_priority.update_layout(
+            showlegend=False
+        )
+
+        st.plotly_chart(
+            fig_priority,
+            width="stretch"
+        )
 
     if category_column:
 
@@ -655,19 +967,29 @@ if recommendation_data is not None:
             hide_index=True
         )
 
+    if not priority_column and not category_column:
+
+        st.warning(
+            "No priority or category columns were found "
+            "in the recommendation dataset."
+        )
+
 else:
 
-    st.warning("Recommendation dataset is unavailable.")
+    st.warning(
+        "Recommendation dataset is unavailable."
+    )
 
 
 # ============================================================
-# 16. EXPLAINABLE AI MODULE
+# 18. EXPLAINABLE AI MODULE
 # ============================================================
 
 st.markdown("---")
+
 st.subheader("🔎 Explainable AI Module")
 
-if xai_data is not None:
+if xai_data is not None and not isinstance(xai_data, str):
 
     xai_col1, xai_col2 = st.columns(2)
 
@@ -691,41 +1013,61 @@ if xai_data is not None:
                 f"{unique_learners:,}"
             )
 
+        else:
+
+            st.metric(
+                "Unique Learner Contexts",
+                "N/A"
+            )
+
     st.success(
-        "The UALIF Explainable AI module output has been loaded successfully."
+        "The UALIF Explainable AI module output "
+        "has been loaded successfully."
     )
 
     st.caption(
-        "The current implementation uses transparent, rule-based "
-        "explanations of index components. It is not a SHAP-based "
-        "or predictive model explanation."
+        "The current implementation uses transparent, "
+        "rule-based explanations of index components. "
+        "It is not a SHAP-based or predictive model explanation."
     )
 
 else:
 
-    st.warning("XAI explanation dataset is unavailable.")
+    st.warning(
+        "XAI explanation dataset is unavailable."
+    )
 
 
 # ============================================================
-# 17. DATASET INFORMATION
+# 19. DATASET INFORMATION
 # ============================================================
 
 st.markdown("---")
 
 with st.expander("📂 View Dataset Information"):
 
-    st.markdown("### Unified Learner Intelligence Dataset")
+    st.markdown(
+        "### Unified Learner Intelligence Dataset"
+    )
 
-    st.write(f"Number of learner contexts: {len(intelligence):,}")
-    st.write(f"Number of attributes: {len(intelligence.columns)}")
+    st.write(
+        f"Number of learner contexts: {len(intelligence):,}"
+    )
+
+    st.write(
+        f"Number of attributes: {len(intelligence.columns)}"
+    )
 
     duplicates = intelligence[
         "unified_learner_id"
     ].duplicated().sum()
 
-    st.write(f"Duplicate learner-context identifiers: {duplicates}")
+    st.write(
+        f"Duplicate learner-context identifiers: {duplicates}"
+    )
 
     st.markdown("### Available Attributes")
+
     st.write(list(intelligence.columns))
 
     st.markdown("### Sample Records")
@@ -737,10 +1079,11 @@ with st.expander("📂 View Dataset Information"):
 
 
 # ============================================================
-# 18. RESEARCH INTERPRETATION
+# 20. RESEARCH INTERPRETATION
 # ============================================================
 
 st.markdown("---")
+
 st.subheader("⚠️ Research Interpretation")
 
 st.info("""

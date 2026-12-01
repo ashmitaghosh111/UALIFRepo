@@ -1,9 +1,7 @@
+
 import streamlit as st
 import pandas as pd
-import numpy as np
 import plotly.express as px
-import plotly.graph_objects as go
-
 from pathlib import Path
 
 
@@ -23,59 +21,511 @@ st.set_page_config(
 # ============================================================
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
-
 DATA_PATH = PROJECT_ROOT / "dataset" / "processed"
+INTELLIGENCE_FILE = DATA_PATH / "unified_learner_intelligence.csv"
 
-INTELLIGENCE_FILE = (
-    DATA_PATH / "unified_learner_intelligence.csv"
+
+# ============================================================
+# 3. THEME CONFIGURATION
+# ============================================================
+
+st.sidebar.markdown("## ⚙️ Dashboard Settings")
+
+theme_choice = st.sidebar.radio(
+    "Dashboard Appearance",
+    ["Dark", "Light"],
+    horizontal=True,
+    key="index_analysis_theme"
+)
+
+THEMES = {
+    "Dark": {
+        "background": "#0E1117",
+        "sidebar": "#151B27",
+        "card": "#192333",
+        "input": "#202B3D",
+        "border": "#344155",
+        "border_soft": "#29364A",
+        "text": "#E2E8F0",
+        "heading": "#F8FAFC",
+        "muted": "#CBD5E1",
+        "subtle": "#94A3B8",
+        "metric": "#FFFFFF",
+        "alert": "#1E293B",
+        "hover": "#263449",
+        "table_header": "#263449",
+        "grid": "#344155",
+        "plot_template": "plotly_dark",
+        "button_bg": "#263449",
+        "button_text": "#F8FAFC",
+        "code_bg": "#202B3D"
+    },
+
+    "Light": {
+        "background": "#F1F5F9",
+        "sidebar": "#FFFFFF",
+        "card": "#FFFFFF",
+        "input": "#FFFFFF",
+        "border": "#CBD5E1",
+        "border_soft": "#E2E8F0",
+        "text": "#1E293B",
+        "heading": "#0F172A",
+        "muted": "#475569",
+        "subtle": "#64748B",
+        "metric": "#0F172A",
+        "alert": "#F8FAFC",
+        "hover": "#F1F5F9",
+        "table_header": "#E2E8F0",
+        "grid": "#E2E8F0",
+        "plot_template": "plotly_white",
+        "button_bg": "#FFFFFF",
+        "button_text": "#0F172A",
+        "code_bg": "#F1F5F9"
+    }
+}
+
+THEME = THEMES[theme_choice]
+
+
+# ============================================================
+# 4. GLOBAL THEME STYLING
+# ============================================================
+
+st.markdown(
+    f"""
+    <style>
+
+    :root {{
+        --app-bg: {THEME["background"]};
+        --sidebar-bg: {THEME["sidebar"]};
+        --card-bg: {THEME["card"]};
+        --input-bg: {THEME["input"]};
+        --border-color: {THEME["border"]};
+        --border-soft: {THEME["border_soft"]};
+        --text-color: {THEME["text"]};
+        --heading-color: {THEME["heading"]};
+        --muted-color: {THEME["muted"]};
+        --subtle-color: {THEME["subtle"]};
+        --metric-color: {THEME["metric"]};
+        --alert-bg: {THEME["alert"]};
+        --hover-bg: {THEME["hover"]};
+        --table-header: {THEME["table_header"]};
+        --button-bg: {THEME["button_bg"]};
+        --button-text: {THEME["button_text"]};
+        --code-bg: {THEME["code_bg"]};
+    }}
+
+    /* ========================================================
+       GLOBAL BACKGROUND AND TOP HEADER
+    ======================================================== */
+
+    html,
+    body,
+    [data-testid="stApp"],
+    .stApp,
+    [data-testid="stAppViewContainer"],
+    [data-testid="stMain"],
+    [data-testid="stMainBlockContainer"] {{
+        background: var(--app-bg) !important;
+        color: var(--text-color) !important;
+    }}
+
+    header[data-testid="stHeader"] {{
+        background: var(--app-bg) !important;
+        background-color: var(--app-bg) !important;
+        border: none !important;
+        box-shadow: none !important;
+    }}
+
+    [data-testid="stToolbar"] {{
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+    }}
+
+    [data-testid="stDecoration"] {{
+        display: none !important;
+    }}
+
+    header[data-testid="stHeader"] button,
+    header[data-testid="stHeader"] svg {{
+        color: var(--text-color) !important;
+        fill: var(--text-color) !important;
+    }}
+
+    .main .block-container {{
+        background: var(--app-bg) !important;
+        color: var(--text-color) !important;
+        padding-top: 1.5rem !important;
+        padding-bottom: 2rem !important;
+        max-width: 1500px;
+    }}
+
+    /* ========================================================
+       SIDEBAR
+    ======================================================== */
+
+    section[data-testid="stSidebar"],
+    section[data-testid="stSidebar"] > div {{
+        background: var(--sidebar-bg) !important;
+    }}
+
+    section[data-testid="stSidebar"] {{
+        border-right: 1px solid var(--border-soft) !important;
+        box-shadow: none !important;
+    }}
+
+    section[data-testid="stSidebar"] h1,
+    section[data-testid="stSidebar"] h2,
+    section[data-testid="stSidebar"] h3,
+    section[data-testid="stSidebar"] p,
+    section[data-testid="stSidebar"] label,
+    section[data-testid="stSidebar"] span {{
+        color: var(--text-color) !important;
+    }}
+
+    /* ========================================================
+       HEADINGS AND TEXT
+    ======================================================== */
+
+    h1, h2, h3, h4, h5, h6 {{
+        color: var(--heading-color) !important;
+    }}
+
+    [data-testid="stMarkdownContainer"] p,
+    [data-testid="stMarkdownContainer"] li {{
+        color: var(--text-color) !important;
+    }}
+
+    [data-testid="stCaptionContainer"] p {{
+        color: var(--subtle-color) !important;
+    }}
+
+    label {{
+        color: var(--text-color) !important;
+    }}
+
+    /* ========================================================
+       DIVIDERS
+    ======================================================== */
+
+    hr {{
+        border: none !important;
+        border-top: 1px solid var(--border-soft) !important;
+        margin-top: 1.3rem !important;
+        margin-bottom: 1.3rem !important;
+    }}
+
+    /* ========================================================
+       METRIC CARDS
+    ======================================================== */
+
+    div[data-testid="stMetric"] {{
+        background: var(--card-bg) !important;
+        border: 1px solid var(--border-color) !important;
+        border-radius: 12px !important;
+        padding: 18px 20px !important;
+        box-shadow: none !important;
+        outline: none !important;
+    }}
+
+    div[data-testid="stMetricLabel"],
+    div[data-testid="stMetricLabel"] p {{
+        color: var(--muted-color) !important;
+    }}
+
+    div[data-testid="stMetricValue"],
+    div[data-testid="stMetricValue"] > div {{
+        color: var(--metric-color) !important;
+    }}
+
+    div[data-testid="stMetricDelta"] {{
+        color: var(--text-color) !important;
+    }}
+
+    /* ========================================================
+       TEXT INPUTS
+    ======================================================== */
+
+    div[data-testid="stTextInput"] input,
+    div[data-testid="stNumberInput"] input,
+    div[data-testid="stTextArea"] textarea {{
+        background: var(--input-bg) !important;
+        color: var(--text-color) !important;
+        border: 1px solid var(--border-color) !important;
+        border-radius: 8px !important;
+        box-shadow: none !important;
+        outline: none !important;
+    }}
+
+    div[data-testid="stTextInput"] input:focus,
+    div[data-testid="stNumberInput"] input:focus,
+    div[data-testid="stTextArea"] textarea:focus {{
+        border-color: var(--subtle-color) !important;
+        box-shadow: 0 0 0 1px var(--subtle-color) !important;
+    }}
+
+    div[data-testid="stTextInput"] input::placeholder,
+    div[data-testid="stTextArea"] textarea::placeholder {{
+        color: var(--subtle-color) !important;
+        opacity: 1 !important;
+    }}
+
+    /* ========================================================
+       SELECT BOXES AND MULTISELECT
+    ======================================================== */
+
+    div[data-baseweb="select"] > div {{
+        background: var(--input-bg) !important;
+        color: var(--text-color) !important;
+        border: 1px solid var(--border-color) !important;
+        border-radius: 8px !important;
+        box-shadow: none !important;
+    }}
+
+    div[data-baseweb="select"] span,
+    div[data-baseweb="select"] input {{
+        color: var(--text-color) !important;
+    }}
+
+    div[data-baseweb="popover"],
+    div[data-baseweb="menu"] {{
+        background: var(--card-bg) !important;
+        color: var(--text-color) !important;
+        border: 1px solid var(--border-color) !important;
+        box-shadow: none !important;
+    }}
+
+    li[role="option"] {{
+        background: var(--card-bg) !important;
+        color: var(--text-color) !important;
+    }}
+
+    li[role="option"]:hover {{
+        background: var(--hover-bg) !important;
+    }}
+
+    span[data-baseweb="tag"] {{
+        background: var(--hover-bg) !important;
+        color: var(--text-color) !important;
+        border: 1px solid var(--border-soft) !important;
+        border-radius: 6px !important;
+    }}
+
+    span[data-baseweb="tag"] span {{
+        color: var(--text-color) !important;
+    }}
+
+    /* ========================================================
+       RADIO BUTTONS AND CHECKBOXES
+    ======================================================== */
+
+    div[data-testid="stRadio"] label,
+    div[data-testid="stCheckbox"] label,
+    div[data-testid="stRadio"] p,
+    div[data-testid="stCheckbox"] p {{
+        color: var(--text-color) !important;
+    }}
+
+    /* ========================================================
+       ALERTS
+    ======================================================== */
+
+    div[data-testid="stAlert"] {{
+        background: var(--alert-bg) !important;
+        border: 1px solid var(--border-soft) !important;
+        border-radius: 10px !important;
+        box-shadow: none !important;
+    }}
+
+    div[data-testid="stAlert"] p,
+    div[data-testid="stAlert"] span {{
+        color: var(--text-color) !important;
+    }}
+
+    /* ========================================================
+       DATA TABLES
+    ======================================================== */
+
+    div[data-testid="stDataFrame"] {{
+        border: 1px solid var(--border-color) !important;
+        border-radius: 10px !important;
+        overflow: hidden !important;
+        box-shadow: none !important;
+    }}
+
+    div[data-testid="stTable"] {{
+        background: var(--card-bg) !important;
+        color: var(--text-color) !important;
+    }}
+
+    /* ========================================================
+       BUTTONS
+    ======================================================== */
+
+    .stButton button,
+    .stDownloadButton button {{
+        background: var(--button-bg) !important;
+        color: var(--button-text) !important;
+        border: 1px solid var(--border-color) !important;
+        border-radius: 8px !important;
+        box-shadow: none !important;
+        font-weight: 600;
+    }}
+
+    .stButton button:hover,
+    .stDownloadButton button:hover {{
+        background: var(--hover-bg) !important;
+        color: var(--heading-color) !important;
+        border-color: var(--subtle-color) !important;
+    }}
+
+    /* ========================================================
+       CODE BLOCKS
+    ======================================================== */
+
+    code {{
+        background: var(--code-bg) !important;
+        color: var(--heading-color) !important;
+        border-radius: 4px;
+    }}
+
+    /* ========================================================
+       PLOTLY CHARTS
+       Remove unnecessary outer borders.
+    ======================================================== */
+
+    div[data-testid="stPlotlyChart"] {{
+        background: var(--app-bg) !important;
+        border: none !important;
+        border-radius: 0 !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+        outline: none !important;
+    }}
+
+    div[data-testid="stPlotlyChart"] > div {{
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+    }}
+
+    div[data-testid="stPlotlyChart"] iframe {{
+        border: none !important;
+    }}
+
+    /* ========================================================
+       EXPANDERS
+    ======================================================== */
+
+    div[data-testid="stExpander"] {{
+        background: var(--card-bg) !important;
+        border: 1px solid var(--border-color) !important;
+        border-radius: 10px !important;
+        box-shadow: none !important;
+    }}
+
+    div[data-testid="stExpander"] summary {{
+        background: var(--card-bg) !important;
+        color: var(--heading-color) !important;
+    }}
+
+    div[data-testid="stExpander"] summary:hover {{
+        background: var(--hover-bg) !important;
+    }}
+
+    /* ========================================================
+       FOOTER
+    ======================================================== */
+
+    .ualif-footer {{
+        text-align: center;
+        padding: 20px 10px;
+        color: var(--subtle-color);
+        border-top: 1px solid var(--border-soft);
+        margin-top: 20px;
+    }}
+
+    .ualif-footer h3 {{
+        color: var(--heading-color) !important;
+    }}
+
+    .ualif-footer p {{
+        color: var(--muted-color) !important;
+    }}
+
+    </style>
+    """,
+    unsafe_allow_html=True
 )
 
 
 # ============================================================
-# 3. CUSTOM STYLING
+# 5. PLOTLY THEME FUNCTION
 # ============================================================
 
-st.markdown("""
-<style>
+def apply_chart_theme(fig, height=450):
 
-.stApp {
-    background-color: #0E1117;
-    color: #F1F5F9;
-}
+    fig.update_layout(
+        template=THEME["plot_template"],
+        paper_bgcolor=THEME["card"],
+        plot_bgcolor=THEME["card"],
 
-section[data-testid="stSidebar"] {
-    background-color: #171E2B;
-}
+        font=dict(
+            color=THEME["text"],
+            family="Arial",
+            size=12
+        ),
 
-h1, h2, h3 {
-    color: #F8FAFC !important;
-}
+        title=dict(
+            font=dict(
+                color=THEME["heading"],
+                size=17
+            )
+        ),
 
-p, label {
-    color: #CBD5E1;
-}
+        legend=dict(
+            font=dict(color=THEME["text"]),
+            bgcolor="rgba(0,0,0,0)"
+        ),
 
-div[data-testid="stMetric"] {
-    background-color: #1C2638;
-    border: 1px solid #334155;
-    padding: 18px;
-    border-radius: 12px;
-}
+        hoverlabel=dict(
+            bgcolor=THEME["input"],
+            bordercolor=THEME["border"],
+            font=dict(color=THEME["text"])
+        ),
 
-div[data-testid="stMetricLabel"] p {
-    color: #CBD5E1 !important;
-}
+        margin=dict(
+            l=45,
+            r=35,
+            t=75,
+            b=50
+        ),
 
-div[data-testid="stMetricValue"] {
-    color: #FFFFFF !important;
-}
+        height=height
+    )
 
-</style>
-""", unsafe_allow_html=True)
+    fig.update_xaxes(
+        title_font=dict(color=THEME["heading"]),
+        tickfont=dict(color=THEME["muted"]),
+        gridcolor=THEME["grid"],
+        zerolinecolor=THEME["border"],
+        linecolor=THEME["border"]
+    )
+
+    fig.update_yaxes(
+        title_font=dict(color=THEME["heading"]),
+        tickfont=dict(color=THEME["muted"]),
+        gridcolor=THEME["grid"],
+        zerolinecolor=THEME["border"],
+        linecolor=THEME["border"]
+    )
+
+    return fig
 
 
 # ============================================================
-# 4. LOAD DATA
+# 6. LOAD DATA
 # ============================================================
 
 @st.cache_data
@@ -91,18 +541,24 @@ def load_data():
     ]
 
     for column in score_columns:
-        df[column] = pd.to_numeric(
-            df[column],
-            errors="coerce"
-        )
+
+        if column in df.columns:
+
+            df[column] = pd.to_numeric(
+                df[column],
+                errors="coerce"
+            )
 
     return df
 
 
 if not INTELLIGENCE_FILE.exists():
 
-    st.error(
-        f"Dataset not found: {INTELLIGENCE_FILE}"
+    st.error(f"Dataset not found: {INTELLIGENCE_FILE}")
+
+    st.info(
+        "Check that unified_learner_intelligence.csv "
+        "exists inside dataset/processed."
     )
 
     st.stop()
@@ -119,7 +575,42 @@ except Exception as error:
 
 
 # ============================================================
-# 5. INDEX CONFIGURATION
+# 7. VALIDATE REQUIRED COLUMNS
+# ============================================================
+
+required_columns = [
+    "unified_learner_id",
+    "code_module",
+    "code_presentation",
+    "LPI_score",
+    "LPrI_score",
+    "LEI_score",
+    "LCI_score"
+]
+
+missing_columns = [
+    column
+    for column in required_columns
+    if column not in df.columns
+]
+
+if missing_columns:
+
+    st.error(
+        f"Missing required dataset columns: {missing_columns}"
+    )
+
+    st.stop()
+
+
+if df.empty:
+
+    st.error("The intelligence dataset contains no records.")
+    st.stop()
+
+
+# ============================================================
+# 8. INDEX CONFIGURATION
 # ============================================================
 
 INDEX_CONFIG = {
@@ -184,22 +675,24 @@ INDEX_CONFIG = {
 
 
 # ============================================================
-# 6. HEADER
+# 9. HEADER
 # ============================================================
 
 st.title("📊 UALIF Index Analysis Dashboard")
 
-st.markdown("""
-An analytical workspace for examining the four dimensions of
-learning intelligence: performance, progression, engagement
-and consistency.
-""")
+st.markdown(
+    """
+    An analytical workspace for examining the four dimensions of
+    learning intelligence: performance, progression, engagement
+    and consistency.
+    """
+)
 
 st.markdown("---")
 
 
 # ============================================================
-# 7. SIDEBAR FILTERS
+# 10. SIDEBAR FILTERS
 # ============================================================
 
 st.sidebar.header("Analysis Filters")
@@ -248,7 +741,7 @@ st.sidebar.caption(
 
 
 # ============================================================
-# 8. OVERALL ANALYTICAL COVERAGE
+# 11. OVERALL ANALYTICAL COVERAGE
 # ============================================================
 
 st.subheader("Overall Index Coverage")
@@ -283,7 +776,7 @@ st.markdown("---")
 
 
 # ============================================================
-# 9. SELECT INDEX FOR DETAILED ANALYSIS
+# 12. SELECT INDEX FOR DETAILED ANALYSIS
 # ============================================================
 
 st.subheader("Explore Analytical Dimensions")
@@ -294,7 +787,6 @@ selected_index = st.selectbox(
 )
 
 config = INDEX_CONFIG[selected_index]
-
 score_column = config["column"]
 
 index_df = filtered_df[
@@ -316,7 +808,7 @@ scores = index_df[score_column]
 
 
 # ============================================================
-# 10. INDEX DESCRIPTION
+# 13. INDEX DESCRIPTION
 # ============================================================
 
 st.markdown(f"### {config['full_name']}")
@@ -329,7 +821,7 @@ st.caption(
 
 
 # ============================================================
-# 11. INDEX STATISTICS
+# 14. INDEX STATISTICS
 # ============================================================
 
 st.subheader("Index Statistical Summary")
@@ -377,7 +869,7 @@ st.markdown("---")
 
 
 # ============================================================
-# 12. SCORE DISTRIBUTION
+# 15. SCORE DISTRIBUTION
 # ============================================================
 
 st.subheader("Score Distribution")
@@ -397,17 +889,15 @@ with col1:
         marginal="box"
     )
 
-    fig_hist.update_layout(
-        template="plotly_dark",
-        paper_bgcolor="#0E1117",
-        plot_bgcolor="#0E1117",
-        font_color="#E2E8F0",
+    fig_hist = apply_chart_theme(
+        fig_hist,
         height=430
     )
 
     st.plotly_chart(
         fig_hist,
-        width="stretch"
+        width="stretch",
+        theme=None
     )
 
 
@@ -420,17 +910,15 @@ with col2:
         title=f"{selected_index} Score Spread"
     )
 
-    fig_box.update_layout(
-        template="plotly_dark",
-        paper_bgcolor="#0E1117",
-        plot_bgcolor="#0E1117",
-        font_color="#E2E8F0",
+    fig_box = apply_chart_theme(
+        fig_box,
         height=430
     )
 
     st.plotly_chart(
         fig_box,
-        width="stretch"
+        width="stretch",
+        theme=None
     )
 
 
@@ -438,7 +926,7 @@ st.markdown("---")
 
 
 # ============================================================
-# 13. COURSE-WISE COMPARISON
+# 16. COURSE-WISE COMPARISON
 # ============================================================
 
 st.subheader("Course-Wise Index Comparison")
@@ -468,26 +956,28 @@ fig_course = px.bar(
 
 fig_course.update_traces(
     texttemplate="%{text:.2f}",
-    textposition="outside"
+    textposition="outside",
+    textfont=dict(color=THEME["text"])
 )
 
 fig_course.update_layout(
-    template="plotly_dark",
-    paper_bgcolor="#0E1117",
-    plot_bgcolor="#0E1117",
-    font_color="#E2E8F0",
-    yaxis_range=[0, 110],
+    yaxis_range=[0, 110]
+)
+
+fig_course = apply_chart_theme(
+    fig_course,
     height=450
 )
 
 st.plotly_chart(
     fig_course,
-    width="stretch"
+    width="stretch",
+    theme=None
 )
 
 
 # ============================================================
-# 14. COURSE-PRESENTATION COMPARISON
+# 17. COURSE-PRESENTATION COMPARISON
 # ============================================================
 
 st.subheader("Course Presentation Analysis")
@@ -525,26 +1015,24 @@ fig_presentation = px.bar(
 )
 
 fig_presentation.update_layout(
-    template="plotly_dark",
-    paper_bgcolor="#0E1117",
-    plot_bgcolor="#0E1117",
-    font_color="#E2E8F0",
     xaxis_tickangle=-45,
-    yaxis_range=[0, 110],
+    yaxis_range=[0, 110]
+)
+
+fig_presentation = apply_chart_theme(
+    fig_presentation,
     height=500
 )
 
 st.plotly_chart(
     fig_presentation,
-    width="stretch"
+    width="stretch",
+    theme=None
 )
 
 
-st.markdown("---")
-
-
 # ============================================================
-# 15. INDEX SCORE DISTRIBUTION BY COURSE
+# 18. INDEX SCORE DISTRIBUTION BY COURSE
 # ============================================================
 
 st.subheader("Distribution Across Course Cohorts")
@@ -562,22 +1050,20 @@ fig_cohort_box = px.box(
     }
 )
 
-fig_cohort_box.update_layout(
-    template="plotly_dark",
-    paper_bgcolor="#0E1117",
-    plot_bgcolor="#0E1117",
-    font_color="#E2E8F0",
+fig_cohort_box = apply_chart_theme(
+    fig_cohort_box,
     height=500
 )
 
 st.plotly_chart(
     fig_cohort_box,
-    width="stretch"
+    width="stretch",
+    theme=None
 )
 
 
 # ============================================================
-# 16. INDEX SCORE EVIDENCE TABLE
+# 19. INDEX SCORE EVIDENCE TABLE
 # ============================================================
 
 st.markdown("---")
@@ -598,15 +1084,17 @@ available_display_columns = [
 ]
 
 st.dataframe(
-    index_df[available_display_columns]
-    .sort_values(score_column, ascending=False),
+    index_df[available_display_columns].sort_values(
+        score_column,
+        ascending=False
+    ),
     width="stretch",
     hide_index=True
 )
 
 
 # ============================================================
-# 17. INDEX INTERPRETATION
+# 20. INDEX INTERPRETATION
 # ============================================================
 
 st.markdown("---")
@@ -626,7 +1114,7 @@ evidence requirements and course context.
 
 
 # ============================================================
-# 18. DOWNLOAD ANALYTICAL RESULTS
+# 21. DOWNLOAD ANALYTICAL RESULTS
 # ============================================================
 
 st.markdown("---")
@@ -647,7 +1135,7 @@ st.download_button(
 
 
 # ============================================================
-# 19. FOOTER
+# 22. FOOTER
 # ============================================================
 
 st.markdown("---")

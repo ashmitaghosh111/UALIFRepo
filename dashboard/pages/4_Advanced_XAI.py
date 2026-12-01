@@ -1,5 +1,6 @@
 import streamlit as st
 import pandas as pd
+import numpy as np
 import plotly.express as px
 import plotly.graph_objects as go
 
@@ -37,55 +38,454 @@ RECOMMENDATION_FILE = (
 
 
 # ============================================================
-# 3. CUSTOM STYLING
+# 3. THEME CONFIGURATION
 # ============================================================
 
-st.markdown("""
-<style>
+st.sidebar.header("Dashboard Appearance")
 
-.stApp {
-    background-color: #0E1117;
-    color: #F1F5F9;
+theme_choice = st.sidebar.radio(
+    "Select Theme",
+    ["Dark", "Light"],
+    horizontal=True,
+    key="advanced_xai_theme"
+)
+
+THEMES = {
+    "Dark": {
+        "background": "#0E1117",
+        "sidebar": "#161B27",
+        "card": "#1C2638",
+        "input": "#202B3D",
+        "border": "#334155",
+        "border_soft": "#273449",
+        "text": "#E2E8F0",
+        "heading": "#F8FAFC",
+        "muted": "#CBD5E1",
+        "subtle": "#94A3B8",
+        "metric": "#FFFFFF",
+        "alert": "#1C2638",
+        "hover": "#263449",
+        "table_header": "#263449",
+        "grid": "#334155",
+        "plot_template": "plotly_dark",
+        "button_bg": "#263449",
+        "button_text": "#F8FAFC",
+        "code_bg": "#202B3D"
+    },
+
+    "Light": {
+        "background": "#F1F5F9",
+        "sidebar": "#FFFFFF",
+        "card": "#FFFFFF",
+        "input": "#FFFFFF",
+        "border": "#CBD5E1",
+        "border_soft": "#E2E8F0",
+        "text": "#1E293B",
+        "heading": "#0F172A",
+        "muted": "#475569",
+        "subtle": "#64748B",
+        "metric": "#0F172A",
+        "alert": "#FFFFFF",
+        "hover": "#F1F5F9",
+        "table_header": "#E2E8F0",
+        "grid": "#E2E8F0",
+        "plot_template": "plotly_white",
+        "button_bg": "#FFFFFF",
+        "button_text": "#0F172A",
+        "code_bg": "#F1F5F9"
+    }
 }
 
-section[data-testid="stSidebar"] {
-    background-color: #171E2B;
-}
-
-h1, h2, h3 {
-    color: #F8FAFC !important;
-}
-
-p, label {
-    color: #CBD5E1;
-}
-
-div[data-testid="stMetric"] {
-    background-color: #1C2638;
-    border: 1px solid #334155;
-    padding: 18px;
-    border-radius: 12px;
-}
-
-div[data-testid="stMetricLabel"] p {
-    color: #CBD5E1 !important;
-}
-
-div[data-testid="stMetricValue"] {
-    color: #FFFFFF !important;
-}
-
-</style>
-""", unsafe_allow_html=True)
+THEME = THEMES[theme_choice]
 
 
 # ============================================================
-# 4. LOAD DATASETS
+# 4. CONSISTENT CUSTOM STYLING
+# ============================================================
+
+st.markdown(
+    f"""
+    <style>
+
+    :root {{
+        --ualif-bg: {THEME["background"]};
+        --ualif-sidebar: {THEME["sidebar"]};
+        --ualif-card: {THEME["card"]};
+        --ualif-input: {THEME["input"]};
+        --ualif-border: {THEME["border"]};
+        --ualif-border-soft: {THEME["border_soft"]};
+        --ualif-text: {THEME["text"]};
+        --ualif-heading: {THEME["heading"]};
+        --ualif-muted: {THEME["muted"]};
+        --ualif-subtle: {THEME["subtle"]};
+        --ualif-metric: {THEME["metric"]};
+        --ualif-alert: {THEME["alert"]};
+        --ualif-hover: {THEME["hover"]};
+        --ualif-button-bg: {THEME["button_bg"]};
+        --ualif-button-text: {THEME["button_text"]};
+        --ualif-code-bg: {THEME["code_bg"]};
+
+        --ualif-border-width: 1px;
+        --ualif-radius: 10px;
+        --ualif-radius-small: 7px;
+    }}
+
+    /* ========================================================
+       GLOBAL BACKGROUND
+    ======================================================== */
+
+    .stApp,
+    [data-testid="stAppViewContainer"],
+    [data-testid="stMain"],
+    [data-testid="stMainBlockContainer"] {{
+        background-color: var(--ualif-bg) !important;
+        color: var(--ualif-text) !important;
+    }}
+
+    [data-testid="stHeader"] {{
+        background-color: var(--ualif-bg) !important;
+    }}
+
+    /* ========================================================
+       SIDEBAR
+    ======================================================== */
+
+    section[data-testid="stSidebar"] {{
+        background-color: var(--ualif-sidebar) !important;
+        border-right: var(--ualif-border-width) solid
+            var(--ualif-border) !important;
+    }}
+
+    section[data-testid="stSidebar"] > div {{
+        background-color: var(--ualif-sidebar) !important;
+    }}
+
+    /* ========================================================
+       TEXT
+    ======================================================== */
+
+    h1, h2, h3, h4, h5, h6 {{
+        color: var(--ualif-heading) !important;
+    }}
+
+    p, label, span, li {{
+        color: var(--ualif-text);
+    }}
+
+    [data-testid="stMarkdownContainer"] p {{
+        color: var(--ualif-text);
+    }}
+
+    [data-testid="stCaptionContainer"] p {{
+        color: var(--ualif-subtle) !important;
+    }}
+
+    /* ========================================================
+       METRIC CARDS
+    ======================================================== */
+
+    div[data-testid="stMetric"] {{
+        background: var(--ualif-card) !important;
+        border: var(--ualif-border-width) solid
+            var(--ualif-border) !important;
+        border-radius: var(--ualif-radius) !important;
+        padding: 16px 18px !important;
+        box-shadow: none !important;
+    }}
+
+    div[data-testid="stMetricLabel"] p {{
+        color: var(--ualif-muted) !important;
+    }}
+
+    div[data-testid="stMetricValue"] {{
+        color: var(--ualif-metric) !important;
+    }}
+
+    div[data-testid="stMetricDelta"] {{
+        color: var(--ualif-muted) !important;
+    }}
+
+    /* ========================================================
+       INPUTS AND SELECTORS
+    ======================================================== */
+
+    div[data-baseweb="select"] > div,
+    div[data-baseweb="input"] > div,
+    div[data-baseweb="textarea"] > div {{
+        background-color: var(--ualif-input) !important;
+        border: var(--ualif-border-width) solid
+            var(--ualif-border) !important;
+        border-radius: var(--ualif-radius-small) !important;
+        box-shadow: none !important;
+    }}
+
+    div[data-baseweb="select"] *,
+    div[data-baseweb="input"] input,
+    textarea {{
+        color: var(--ualif-text) !important;
+    }}
+
+    div[data-baseweb="select"] > div:focus-within,
+    div[data-baseweb="input"] > div:focus-within,
+    div[data-baseweb="textarea"] > div:focus-within {{
+        border-color: var(--ualif-muted) !important;
+        box-shadow: 0 0 0 1px var(--ualif-muted) !important;
+    }}
+
+    div[data-baseweb="popover"],
+    div[data-baseweb="menu"] {{
+        background-color: var(--ualif-card) !important;
+        border: var(--ualif-border-width) solid
+            var(--ualif-border) !important;
+        border-radius: var(--ualif-radius-small) !important;
+    }}
+
+    div[data-baseweb="menu"] li {{
+        color: var(--ualif-text) !important;
+    }}
+
+    /* ========================================================
+       RADIO BUTTONS AND CHECKBOXES
+    ======================================================== */
+
+    div[data-testid="stRadio"] label,
+    div[data-testid="stCheckbox"] label {{
+        color: var(--ualif-text) !important;
+    }}
+
+    /* ========================================================
+       BUTTONS
+    ======================================================== */
+
+    div.stButton > button,
+    div.stDownloadButton > button {{
+        background-color: var(--ualif-button-bg) !important;
+        color: var(--ualif-button-text) !important;
+        border: var(--ualif-border-width) solid
+            var(--ualif-border) !important;
+        border-radius: var(--ualif-radius-small) !important;
+        box-shadow: none !important;
+        transition: background-color 0.15s ease,
+                    border-color 0.15s ease;
+    }}
+
+    div.stButton > button:hover,
+    div.stDownloadButton > button:hover {{
+        background-color: var(--ualif-hover) !important;
+        border-color: var(--ualif-muted) !important;
+        color: var(--ualif-heading) !important;
+    }}
+
+    /* ========================================================
+       ALERTS
+    ======================================================== */
+
+    div[data-testid="stAlert"] {{
+        background-color: var(--ualif-alert) !important;
+        border: var(--ualif-border-width) solid
+            var(--ualif-border) !important;
+        border-radius: var(--ualif-radius) !important;
+        box-shadow: none !important;
+    }}
+
+    /* ========================================================
+       EXPANDERS
+    ======================================================== */
+
+    details[data-testid="stExpander"] {{
+        background-color: var(--ualif-card) !important;
+        border: var(--ualif-border-width) solid
+            var(--ualif-border) !important;
+        border-radius: var(--ualif-radius) !important;
+        box-shadow: none !important;
+    }}
+
+    details[data-testid="stExpander"] summary {{
+        color: var(--ualif-heading) !important;
+    }}
+
+    details[data-testid="stExpander"] summary:hover {{
+        color: var(--ualif-heading) !important;
+        background-color: var(--ualif-hover) !important;
+    }}
+
+    /* ========================================================
+       DATAFRAMES AND TABLES
+    ======================================================== */
+
+    div[data-testid="stDataFrame"],
+    div[data-testid="stTable"] {{
+        border: var(--ualif-border-width) solid
+            var(--ualif-border) !important;
+        border-radius: var(--ualif-radius) !important;
+        overflow: hidden !important;
+        box-shadow: none !important;
+    }}
+
+    /* ========================================================
+       PLOTLY CHARTS
+    ======================================================== */
+
+    div[data-testid="stPlotlyChart"] {{
+        background: transparent !important;
+        border: none !important;
+        border-radius: 0 !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+    }}
+
+    /* ========================================================
+       DIVIDERS AND CODE
+    ======================================================== */
+
+    hr {{
+        border: none !important;
+        border-top: 1px solid
+            var(--ualif-border-soft) !important;
+    }}
+
+    code {{
+        background-color: var(--ualif-code-bg) !important;
+        color: var(--ualif-text) !important;
+        border-radius: 4px;
+    }}
+
+    /* ========================================================
+       FOOTER
+    ======================================================== */
+
+    .ualif-footer {{
+        background-color: var(--ualif-card);
+        border: var(--ualif-border-width) solid
+            var(--ualif-border);
+        border-radius: var(--ualif-radius);
+        padding: 22px;
+        margin-top: 20px;
+        text-align: center;
+        box-shadow: none;
+    }}
+
+    .ualif-footer h3 {{
+        color: var(--ualif-heading) !important;
+        margin-bottom: 8px;
+    }}
+
+    .ualif-footer p {{
+        color: var(--ualif-muted) !important;
+        margin: 4px 0;
+    }}
+
+    </style>
+    """,
+    unsafe_allow_html=True
+)
+
+
+# ============================================================
+# 5. SHARED HELPER FUNCTIONS
+# ============================================================
+
+def apply_chart_theme(fig, height=450):
+    """Apply the selected dashboard theme to a Plotly figure."""
+
+    fig.update_layout(
+        template=THEME["plot_template"],
+        paper_bgcolor=THEME["background"],
+        plot_bgcolor=THEME["card"],
+        font=dict(
+            color=THEME["text"],
+            size=12
+        ),
+        title=dict(
+            font=dict(
+                color=THEME["heading"],
+                size=18
+            )
+        ),
+        legend=dict(
+            font=dict(color=THEME["text"]),
+            bgcolor=THEME["card"]
+        ),
+        hoverlabel=dict(
+            bgcolor=THEME["card"],
+            font=dict(color=THEME["text"])
+        ),
+        xaxis=dict(
+            title_font=dict(color=THEME["muted"]),
+            tickfont=dict(color=THEME["text"]),
+            gridcolor=THEME["grid"],
+            zerolinecolor=THEME["grid"],
+            linecolor=THEME["border"]
+        ),
+        yaxis=dict(
+            title_font=dict(color=THEME["muted"]),
+            tickfont=dict(color=THEME["text"]),
+            gridcolor=THEME["grid"],
+            zerolinecolor=THEME["grid"],
+            linecolor=THEME["border"]
+        ),
+        height=height,
+        margin=dict(
+            l=35,
+            r=25,
+            t=65,
+            b=45
+        )
+    )
+
+    return fig
+
+
+def display_value(value, decimals=2):
+    """Format values safely for display."""
+
+    if pd.isna(value):
+        return "N/A"
+
+    try:
+        numeric_value = float(value)
+
+        if np.isfinite(numeric_value):
+            return f"{numeric_value:.{decimals}f}"
+
+    except (TypeError, ValueError):
+        pass
+
+    return str(value)
+
+
+def numeric_value(value):
+    """Convert a value to a finite float or return None."""
+
+    try:
+        converted = float(value)
+
+        if np.isfinite(converted):
+            return converted
+
+    except (TypeError, ValueError):
+        pass
+
+    return None
+
+
+def display_metric(label, value, decimals=2):
+    """Display a metric with safe formatting."""
+
+    formatted = display_value(value, decimals)
+
+    st.metric(
+        label,
+        formatted
+    )
+
+
+# ============================================================
+# 6. LOAD DATASETS
 # ============================================================
 
 @st.cache_data
 def load_data():
-
     xai = pd.read_csv(XAI_FILE)
 
     intelligence = pd.read_csv(INTELLIGENCE_FILE)
@@ -94,9 +494,11 @@ def load_data():
 
     for frame in [xai, intelligence, recommendations]:
 
-        frame["unified_learner_id"] = (
-            frame["unified_learner_id"].astype(str)
-        )
+        if "unified_learner_id" in frame.columns:
+            frame["unified_learner_id"] = (
+                frame["unified_learner_id"]
+                .astype(str)
+            )
 
     return xai, intelligence, recommendations
 
@@ -108,12 +510,12 @@ required_files = [
 ]
 
 missing_files = [
-    file for file in required_files
+    file
+    for file in required_files
     if not file.exists()
 ]
 
 if missing_files:
-
     st.error("Required UALIF files are missing.")
 
     for file in missing_files:
@@ -123,18 +525,15 @@ if missing_files:
 
 
 try:
-
     xai_data, intelligence, recommendations = load_data()
 
 except Exception as error:
-
     st.error(f"Unable to load datasets: {error}")
-
     st.stop()
 
 
 # ============================================================
-# 5. REQUIRED COLUMN VALIDATION
+# 7. REQUIRED COLUMN VALIDATION
 # ============================================================
 
 required_xai_columns = [
@@ -157,20 +556,36 @@ missing_columns = [
 ]
 
 if missing_columns:
-
     st.error(
         f"Missing XAI columns: {missing_columns}"
     )
+    st.stop()
 
+
+if "unified_learner_id" not in intelligence.columns:
+    st.error(
+        "The intelligence dataset is missing unified_learner_id."
+    )
+    st.stop()
+
+
+if "unified_learner_id" not in recommendations.columns:
+    st.error(
+        "The recommendation dataset is missing unified_learner_id."
+    )
+    st.stop()
+
+
+if xai_data.empty:
+    st.error("The XAI dataset contains no records.")
     st.stop()
 
 
 # ============================================================
-# 6. INDEX CONFIGURATION
+# 8. INDEX CONFIGURATION
 # ============================================================
 
 INDEX_CONFIG = {
-
     "LPI": {
         "name": "Learning Performance Index",
         "score": "LPI_score",
@@ -224,26 +639,29 @@ INDEX_CONFIG = {
 
 
 # ============================================================
-# 7. HEADER
+# 9. HEADER
 # ============================================================
 
 st.title("🔍 UALIF Advanced Explainable AI")
 
-st.markdown("""
-Understand the analytical reasoning behind UALIF learner intelligence
-scores through transparent, evidence-based explanations.
+st.markdown(
+    """
+    Understand the analytical reasoning behind UALIF learner intelligence
+    scores through transparent, evidence-based explanations.
 
-This module connects index outputs with their underlying analytical
-components and associated interpretation limitations.
-""")
+    This module connects index outputs with their underlying analytical
+    components and associated interpretation limitations.
+    """
+)
 
 st.markdown("---")
 
 
 # ============================================================
-# 8. LEARNER SEARCH
+# 10. LEARNER SEARCH
 # ============================================================
 
+st.sidebar.markdown("---")
 st.sidebar.header("Learner Selection")
 
 learner_ids = sorted(
@@ -255,23 +673,21 @@ learner_ids = sorted(
 
 search_text = st.sidebar.text_input(
     "Search Unified Learner ID",
-    placeholder="Example: 11391_AAA_2013J"
+    placeholder="Example: 11391_AAA_2013J",
+    key="xai_learner_search"
 )
 
 if search_text.strip():
-
     matching_ids = [
         learner_id
         for learner_id in learner_ids
         if search_text.lower() in learner_id.lower()
     ]
-
 else:
-
     matching_ids = []
 
-if not matching_ids:
 
+if not matching_ids:
     st.info(
         "Enter a Unified Learner ID in the sidebar to explore "
         "the learner's explainable intelligence profile."
@@ -286,12 +702,13 @@ if not matching_ids:
 
 selected_learner = st.sidebar.selectbox(
     "Select Learner",
-    matching_ids
+    matching_ids,
+    key="xai_selected_learner"
 )
 
 
 # ============================================================
-# 9. RETRIEVE LEARNER DATA
+# 11. RETRIEVE LEARNER DATA
 # ============================================================
 
 learner_xai = xai_data[
@@ -307,10 +724,9 @@ learner_recommendations = recommendations[
 ]
 
 if learner_xai.empty:
-
     st.error("XAI record not found.")
-
     st.stop()
+
 
 xai = learner_xai.iloc[0]
 
@@ -322,7 +738,7 @@ profile = (
 
 
 # ============================================================
-# 10. LEARNER INFORMATION
+# 12. LEARNER INFORMATION
 # ============================================================
 
 st.subheader("👤 Learner Information")
@@ -330,21 +746,18 @@ st.subheader("👤 Learner Information")
 col1, col2, col3 = st.columns(3)
 
 with col1:
-
     st.metric(
         "Learner ID",
         str(selected_learner)
     )
 
 with col2:
-
     st.metric(
         "Course Module",
         str(xai.get("code_module", "N/A"))
     )
 
 with col3:
-
     st.metric(
         "Course Presentation",
         str(xai.get("code_presentation", "N/A"))
@@ -352,7 +765,7 @@ with col3:
 
 
 # ============================================================
-# 11. INDEX SCORE OVERVIEW
+# 13. INDEX SCORE OVERVIEW
 # ============================================================
 
 st.markdown("---")
@@ -369,19 +782,10 @@ for position, index_name in enumerate(INDEX_CONFIG):
 
     with score_columns[position]:
 
-        if pd.notna(score):
-
-            st.metric(
-                index_name,
-                f"{float(score):.2f}"
-            )
-
-        else:
-
-            st.metric(
-                index_name,
-                "N/A"
-            )
+        display_metric(
+            index_name,
+            score
+        )
 
         st.caption(
             INDEX_CONFIG[index_name]["name"]
@@ -389,7 +793,7 @@ for position, index_name in enumerate(INDEX_CONFIG):
 
 
 # ============================================================
-# 12. SELECT INDEX
+# 14. SELECT INDEX
 # ============================================================
 
 st.markdown("---")
@@ -398,7 +802,8 @@ st.subheader("Explore Index Explanation")
 
 selected_index = st.selectbox(
     "Select Index for Explainability Analysis",
-    list(INDEX_CONFIG.keys())
+    list(INDEX_CONFIG.keys()),
+    key="xai_selected_index"
 )
 
 configuration = INDEX_CONFIG[selected_index]
@@ -409,7 +814,7 @@ explanation = xai.get(configuration["explanation"])
 
 
 # ============================================================
-# 13. SELECTED INDEX EXPLANATION
+# 15. SELECTED INDEX EXPLANATION
 # ============================================================
 
 st.markdown(
@@ -417,33 +822,27 @@ st.markdown(
 )
 
 if pd.notna(score):
-
     st.metric(
         "Analytical Index Score",
-        f"{float(score):.2f}/100"
+        f"{display_value(score)}/100"
     )
-
 else:
-
     st.warning(
         "The selected index score is unavailable because "
         "the required evidence is insufficient."
     )
 
 
-if pd.notna(explanation):
-
+if pd.notna(explanation) and str(explanation).strip():
     st.info(str(explanation))
-
 else:
-
     st.info(
         "No explanation is available for this index."
     )
 
 
 # ============================================================
-# 14. COMPONENT-LEVEL EVIDENCE
+# 16. COMPONENT-LEVEL EVIDENCE
 # ============================================================
 
 st.markdown("---")
@@ -461,35 +860,31 @@ for component in configuration["components"]:
         if pd.notna(value):
 
             component_data.append({
-
                 "Component": component.replace(
                     "_", " "
                 ).title(),
 
                 "Observed Value": value
-
             })
 
 
 if component_data:
-
     component_df = pd.DataFrame(component_data)
 
     st.dataframe(
         component_df,
-        width="stretch",
+        use_container_width=True,
         hide_index=True
     )
 
 else:
-
     st.info(
         "No component-level evidence is available."
     )
 
 
 # ============================================================
-# 15. LEI CONTRIBUTION VISUALIZATION
+# 17. LEI CONTRIBUTION VISUALIZATION
 # ============================================================
 
 if selected_index == "LEI":
@@ -504,16 +899,16 @@ if selected_index == "LEI":
         "activity_evenness"
     ]
 
-    lei_values = []
+    lei_labels = [
+        "Engagement Volume",
+        "Activity Breadth",
+        "Activity Evenness"
+    ]
 
-    for component in lei_components:
-
-        value = xai.get(component)
-
-        if pd.notna(value):
-            lei_values.append(float(value))
-        else:
-            lei_values.append(None)
+    lei_values = [
+        numeric_value(xai.get(component))
+        for component in lei_components
+    ]
 
     if all(value is not None for value in lei_values):
 
@@ -526,11 +921,7 @@ if selected_index == "LEI":
 
         fig_lei.add_trace(
             go.Bar(
-                x=[
-                    "Engagement Volume",
-                    "Activity Breadth",
-                    "Activity Evenness"
-                ],
+                x=lei_labels,
                 y=contribution_values,
                 text=[
                     f"{value:.2f}"
@@ -543,17 +934,17 @@ if selected_index == "LEI":
 
         fig_lei.update_layout(
             title="Equal-Weight LEI Component Contributions",
-            template="plotly_dark",
-            paper_bgcolor="#0E1117",
-            plot_bgcolor="#0E1117",
-            font_color="#E2E8F0",
-            yaxis_title="Contribution to LEI Score",
+            yaxis_title="Contribution to LEI Score"
+        )
+
+        fig_lei = apply_chart_theme(
+            fig_lei,
             height=450
         )
 
         st.plotly_chart(
             fig_lei,
-            width="stretch"
+            use_container_width=True
         )
 
         st.caption(
@@ -562,9 +953,15 @@ if selected_index == "LEI":
             "equal-weight formulation."
         )
 
+    else:
+        st.info(
+            "LEI component contributions cannot be displayed because "
+            "one or more component values are unavailable."
+        )
+
 
 # ============================================================
-# 16. LCI CONTRIBUTION VISUALIZATION
+# 18. LCI CONTRIBUTION VISUALIZATION
 # ============================================================
 
 if selected_index == "LCI":
@@ -573,17 +970,17 @@ if selected_index == "LCI":
 
     st.subheader("LCI Component Contributions")
 
-    relative_contribution = xai.get(
-        "relative_component_contribution"
+    relative_contribution = numeric_value(
+        xai.get("relative_component_contribution")
     )
 
-    temporal_contribution = xai.get(
-        "temporal_component_contribution"
+    temporal_contribution = numeric_value(
+        xai.get("temporal_component_contribution")
     )
 
     if (
-        pd.notna(relative_contribution)
-        and pd.notna(temporal_contribution)
+        relative_contribution is not None
+        and temporal_contribution is not None
     ):
 
         fig_lci = go.Figure()
@@ -602,23 +999,24 @@ if selected_index == "LCI":
                     f"{relative_contribution:.2f}",
                     f"{temporal_contribution:.2f}"
                 ],
-                textposition="outside"
+                textposition="outside",
+                name="Component Contribution"
             )
         )
 
         fig_lci.update_layout(
             title="LCI Component Contributions",
-            template="plotly_dark",
-            paper_bgcolor="#0E1117",
-            plot_bgcolor="#0E1117",
-            font_color="#E2E8F0",
-            yaxis_title="Contribution to LCI Score",
+            yaxis_title="Contribution to LCI Score"
+        )
+
+        fig_lci = apply_chart_theme(
+            fig_lci,
             height=450
         )
 
         st.plotly_chart(
             fig_lci,
-            width="stretch"
+            use_container_width=True
         )
 
         st.caption(
@@ -627,14 +1025,13 @@ if selected_index == "LCI":
         )
 
     else:
-
         st.info(
             "LCI component contributions are unavailable."
         )
 
 
 # ============================================================
-# 17. LPI EVIDENCE VISUALIZATION
+# 19. LPI EVIDENCE VISUALIZATION
 # ============================================================
 
 if selected_index == "LPI":
@@ -657,21 +1054,10 @@ if selected_index == "LPI":
         value = xai.get(field)
 
         with metric_columns[position]:
-
-            if pd.notna(value):
-
-                if isinstance(value, (int, float)):
-
-                    st.metric(label, f"{value:.2f}")
-
-                else:
-
-                    st.metric(label, str(value))
-
-            else:
-
-                st.metric(label, "N/A")
-
+            display_metric(
+                label,
+                value
+            )
 
     st.caption(
         "LPI is based on relative assessment performance. "
@@ -681,7 +1067,7 @@ if selected_index == "LPI":
 
 
 # ============================================================
-# 18. LPrI PROGRESSION VISUALIZATION
+# 20. LPrI PROGRESSION VISUALIZATION
 # ============================================================
 
 if selected_index == "LPrI":
@@ -702,18 +1088,14 @@ if selected_index == "LPrI":
 
     for label, field in progression_metrics:
 
-        value = xai.get(field)
+        value = numeric_value(xai.get(field))
 
-        if pd.notna(value):
+        if value is not None:
 
             progression_data.append({
-
                 "Metric": label,
-
-                "Value": float(value)
-
+                "Value": value
             })
-
 
     if progression_data:
 
@@ -729,22 +1111,24 @@ if selected_index == "LPrI":
 
         fig_progression.update_traces(
             texttemplate="%{text:.2f}",
-            textposition="outside"
+            textposition="outside",
+            cliponaxis=False
         )
 
-        fig_progression.update_layout(
-            template="plotly_dark",
-            paper_bgcolor="#0E1117",
-            plot_bgcolor="#0E1117",
-            font_color="#E2E8F0",
+        fig_progression = apply_chart_theme(
+            fig_progression,
             height=450
         )
 
         st.plotly_chart(
             fig_progression,
-            width="stretch"
+            use_container_width=True
         )
 
+    else:
+        st.info(
+            "No numeric progression evidence is available."
+        )
 
     st.caption(
         "LPrI combines normalized net progression and improvement "
@@ -754,7 +1138,7 @@ if selected_index == "LPrI":
 
 
 # ============================================================
-# 19. UNIFIED LEARNER EXPLANATION
+# 21. UNIFIED LEARNER EXPLANATION
 # ============================================================
 
 st.markdown("---")
@@ -765,21 +1149,20 @@ unified_explanation = xai.get(
     "UALIF_unified_explanation"
 )
 
-if pd.notna(unified_explanation):
-
-    st.success(
-        str(unified_explanation)
-    )
+if (
+    pd.notna(unified_explanation)
+    and str(unified_explanation).strip()
+):
+    st.success(str(unified_explanation))
 
 else:
-
     st.info(
         "Unified explanation is unavailable."
     )
 
 
 # ============================================================
-# 20. EVIDENCE SUFFICIENCY
+# 22. EVIDENCE SUFFICIENCY
 # ============================================================
 
 st.markdown("---")
@@ -808,7 +1191,6 @@ for index_name, score_field in evidence_fields:
             if pd.notna(value)
             else "Insufficient Evidence"
         )
-
     })
 
 
@@ -816,13 +1198,13 @@ evidence_df = pd.DataFrame(evidence_status)
 
 st.dataframe(
     evidence_df,
-    width="stretch",
+    use_container_width=True,
     hide_index=True
 )
 
 
 # ============================================================
-# 21. INTERPRETATION LIMITATIONS
+# 23. INTERPRETATION LIMITATIONS
 # ============================================================
 
 st.markdown("---")
@@ -833,7 +1215,7 @@ limitations = xai.get(
     "interpretation_limitations"
 )
 
-if pd.notna(limitations):
+if pd.notna(limitations) and str(limitations).strip():
 
     st.warning(str(limitations))
 
@@ -853,13 +1235,13 @@ for label, field in index_limitation_fields:
 
     value = xai.get(field)
 
-    if pd.notna(value):
+    if pd.notna(value) and str(value).strip():
 
         st.write(f"**{label}:** {value}")
 
 
 # ============================================================
-# 22. RECOMMENDATION CONNECTION
+# 24. RECOMMENDATION CONNECTION
 # ============================================================
 
 st.markdown("---")
@@ -874,27 +1256,56 @@ if not learner_recommendations.empty:
 
     for _, row in learner_recommendations.iterrows():
 
+        priority = row.get("priority", "N/A")
+        category = row.get("category", "Recommendation")
+
+        if pd.isna(priority):
+            priority = "N/A"
+
+        if pd.isna(category):
+            category = "Recommendation"
+
         with st.expander(
-            f"{row.get('priority', 'N/A')} | "
-            f"{row.get('category', 'Recommendation')}"
+            f"{priority} | {category}"
         ):
 
             st.markdown("**Recommendation**")
 
+            recommendation_text = row.get(
+                "recommendation",
+                "N/A"
+            )
+
             st.write(
-                row.get("recommendation", "N/A")
+                recommendation_text
+                if pd.notna(recommendation_text)
+                else "N/A"
             )
 
             st.markdown("**Evidence-Based Rationale**")
 
+            rationale = row.get(
+                "evidence_based_rationale",
+                "N/A"
+            )
+
             st.write(
-                row.get("evidence_based_rationale", "N/A")
+                rationale
+                if pd.notna(rationale)
+                else "N/A"
             )
 
             st.markdown("**Interpretation Limitation**")
 
+            limitation = row.get(
+                "interpretation_limitation",
+                "N/A"
+            )
+
             st.write(
-                row.get("interpretation_limitation", "N/A")
+                limitation
+                if pd.notna(limitation)
+                else "N/A"
             )
 
 else:
@@ -905,7 +1316,7 @@ else:
 
 
 # ============================================================
-# 23. DOWNLOAD XAI REPORT
+# 25. DOWNLOAD XAI REPORT
 # ============================================================
 
 st.markdown("---")
@@ -934,41 +1345,45 @@ available_report_columns = [
     if column in xai_data.columns
 ]
 
-report = learner_xai[available_report_columns]
+report = learner_xai[
+    available_report_columns
+].copy()
 
 st.download_button(
     label="Download Learner XAI Report",
     data=report.to_csv(index=False).encode("utf-8"),
     file_name=f"UALIF_XAI_{selected_learner}.csv",
     mime="text/csv",
-    width="stretch"
+    use_container_width=True
 )
 
 
 # ============================================================
-# 24. RESEARCH DISCLAIMER
+# 26. RESEARCH DISCLAIMER
 # ============================================================
 
 st.markdown("---")
 
-st.info("""
-**Research Note**
+st.info(
+    """
+    **Research Note**
 
-UALIF currently uses a transparent, rule-based explainability
-approach. The explanations describe the underlying analytical
-features, index calculations and evidence availability.
+    UALIF currently uses a transparent, rule-based explainability
+    approach. The explanations describe the underlying analytical
+    features, index calculations and evidence availability.
 
-This implementation does not claim to use SHAP, LIME or a trained
-machine-learning explanation model.
+    This implementation does not claim to use SHAP, LIME or a trained
+    machine-learning explanation model.
 
-The displayed indices are exploratory research measures and
-should not be interpreted as validated academic grades,
-causal explanations or direct measures of learning effectiveness.
-""")
+    The displayed indices are exploratory research measures and
+    should not be interpreted as validated academic grades,
+    causal explanations or direct measures of learning effectiveness.
+    """
+)
 
 
 # ============================================================
-# 25. FOOTER
+# 27. FOOTER
 # ============================================================
 
 st.markdown("---")
