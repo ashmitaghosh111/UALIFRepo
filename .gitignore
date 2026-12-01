@@ -1,0 +1,28 @@
+# Large UALIF outputs
+dataset/processed/ualif_learner_recommendations.csv
+dataset/processed/ualif_xai_explanations.csv
+dataset/raw/oulad/studentVle.csv
+
+# Virtual environments
+ualif_env/
+venv/
+.venv/
+env/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Temporary files
+*.bak
+*.tmp
+*.log
+
+# IDE files
+.vscode/
+.idea/

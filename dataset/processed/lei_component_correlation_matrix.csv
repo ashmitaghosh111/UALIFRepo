@@ -1,0 +1,4 @@
+,engagement_volume,activity_breadth,activity_evenness
+engagement_volume,1.0,0.7764226681657389,-0.4266715966671776
+activity_breadth,0.7764226681657389,1.0,-0.4239519598939299
+activity_evenness,-0.4266715966671776,-0.4239519598939299,1.0

@@ -1,0 +1,9 @@
+,nonzero_transition_count,directional_pair_count,directional_consistency_percentage,directional_reversal_percentage
+count,23285.0,23285.0,21385.0,21385.0
+mean,4.355,3.355,35.972,64.028
+std,2.11,2.11,28.15,28.15
+min,1.0,0.0,0.0,0.0
+25%,3.0,2.0,16.667,50.0
+50%,4.0,3.0,33.333,66.667
+75%,6.0,5.0,50.0,83.333
+max,13.0,12.0,100.0,100.0

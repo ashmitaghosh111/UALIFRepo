@@ -1,0 +1,4 @@
+component_1,component_2,spearman_correlation,p_value,sample_size
+engagement_volume,activity_breadth,0.776422668165739,0.0,29228
+engagement_volume,activity_evenness,-0.4266715966671777,0.0,29228
+activity_breadth,activity_evenness,-0.4239519598939299,0.0,29228

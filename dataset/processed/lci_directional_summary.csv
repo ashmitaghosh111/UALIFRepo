@@ -1,0 +1,8 @@
+metric,value
+total_learner_contexts,25819.0
+contexts_with_directional_evidence,21385.0
+contexts_without_directional_evidence,4434.0
+mean_directional_consistency,38.169769271592976
+median_directional_consistency,40.0
+mean_direction_reversal_percentage,61.83023072840701
+median_direction_reversal_percentage,60.0
