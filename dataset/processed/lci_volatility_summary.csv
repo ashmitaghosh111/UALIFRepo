@@ -1,0 +1,11 @@
+metric,value
+learner_contexts,25819.0
+contexts_with_sufficient_volatility_evidence,21385.0
+contexts_with_insufficient_transitions,4434.0
+mean_absolute_change_mean,20.558893572061237
+mean_absolute_change_median,18.99717489874151
+change_std_mean,25.73016885256989
+change_std_median,24.141219906206686
+improvement_percentage_mean,46.92408815148776
+decline_percentage_mean,53.0748381959462
+unchanged_percentage_mean,0.001073652566029633

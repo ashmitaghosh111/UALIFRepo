@@ -1,0 +1,6 @@
+scenario,spearman_vs_equal_weight,p_value,sample_size
+Scenario A - Volume Emphasis,0.9926798703184815,0.0,29228
+Scenario B - Balanced Volume Breadth,0.99733740840088,0.0,29228
+Scenario C - Evenness Emphasis,0.9981822012248984,0.0,29228
+Scenario D - Equal Weight,1.0,0.0,29228
+Scenario E - Strong Volume Emphasis,0.9837826974831044,0.0,29228
