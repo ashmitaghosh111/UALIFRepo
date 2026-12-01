@@ -167,7 +167,6 @@ The project uses the following technologies and libraries:
 | scikit-learn | Supporting analytical and data-science utilities. |
 | Streamlit | Interactive dashboard application. |
 | Plotly | Interactive data visualisation. |
-| Pytest | Test execution, where project tests are available. |
 
 The exact installed versions depend on the Python environment used for a particular run. Refer to the active environment or a verified dependency file when reproducing the setup.
 
