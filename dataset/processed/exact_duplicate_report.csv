@@ -1,7 +1,3 @@
-Dataset,Total_Records,Exact_Duplicates
-student_info,32593,0
-student_assessment,173912,0
-assessments,206,0
-vle,6364,0
-student_registration,32593,0
-courses,22,0
+version https://git-lfs.github.com/spec/v1
+oid sha256:435496135a7f16a6173e8e267ccbafac11a99814479e10b6f260fd1567c06615
+size 166

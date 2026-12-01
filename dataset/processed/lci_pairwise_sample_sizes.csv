@@ -1,6 +1,3 @@
-,score_std,relative_score_std,mean_absolute_change,change_std,directional_consistency_percentage
-score_std,23301,23301,23285,21385,21385
-relative_score_std,23301,23301,23285,21385,21385
-mean_absolute_change,23285,23285,23285,21385,21385
-change_std,21385,21385,21385,21385,21385
-directional_consistency_percentage,21385,21385,21385,21385,21385
+version https://git-lfs.github.com/spec/v1
+oid sha256:b0f5ddbd92cd88e3ba50f1ed1e06e56c557a9fc31f8886ed5256bb1552c5c9d1
+size 349

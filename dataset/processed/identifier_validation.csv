@@ -1,7 +1,3 @@
-Dataset,Attribute,Invalid_Records
-student_info,id_student,0
-student_assessment,id_student,0
-student_assessment,id_assessment,0
-assessments,id_assessment,0
-student_registration,id_student,0
-vle,id_site,0
+version https://git-lfs.github.com/spec/v1
+oid sha256:e94f5bca58fd86f4e39242a37e8c6a9a7b05295a4be59d0f45e3267f8f0398d6
+size 210

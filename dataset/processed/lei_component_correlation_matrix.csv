@@ -1,4 +1,3 @@
-,engagement_volume,activity_breadth,activity_evenness
-engagement_volume,1.0,0.7764226681657389,-0.4266715966671776
-activity_breadth,0.7764226681657389,1.0,-0.4239519598939299
-activity_evenness,-0.4266715966671776,-0.4239519598939299,1.0
+version https://git-lfs.github.com/spec/v1
+oid sha256:0f9d3e69a4d5a443eace79e108b8e159ebadee6568c366158109237cdcfdd342
+size 241

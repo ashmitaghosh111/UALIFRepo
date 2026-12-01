@@ -1,7 +1,3 @@
-index_1,index_2,available_contexts,coverage_percentage
-LPI_score,LPrI_score,21385,65.61
-LPI_score,LEI_score,25770,79.07
-LPI_score,LCI_score,23285,71.44
-LPrI_score,LEI_score,21359,65.53
-LPrI_score,LCI_score,21385,65.61
-LEI_score,LCI_score,23249,71.33
+version https://git-lfs.github.com/spec/v1
+oid sha256:4f9d94463f8efe60d026c76155e5e1cb03fb6e46bb03d1800d19902d9646183d
+size 257

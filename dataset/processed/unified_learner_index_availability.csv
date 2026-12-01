@@ -1,6 +1,3 @@
-evidence_status,learner_context_count,percentage
-ALL_INDICES_AVAILABLE,21359,65.53
-ONE_INDEX_AVAILABLE,3472,10.65
-NO_INDEX_AVAILABLE,3315,10.17
-TWO_INDICES_AVAILABLE,2531,7.77
-THREE_INDICES_AVAILABLE,1916,5.88
+version https://git-lfs.github.com/spec/v1
+oid sha256:c684be21c2db5960f4b523a13f4a3cece68f3bdaef8ca1222e68c9109e6a95d0
+size 216

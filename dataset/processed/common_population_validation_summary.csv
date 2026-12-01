@@ -1,6 +1,3 @@
-metric,value
-Total learner contexts,32593.0
-Common population contexts,21359.0
-Common population coverage percentage,65.53
-Number of module-presentation cohorts,22.0
-Number of index pairs analysed,6.0
+version https://git-lfs.github.com/spec/v1
+oid sha256:6c38622151199547e16dca8433e1a13243c6d2af62e12e3c3c9d506ef2a4e0fb
+size 207

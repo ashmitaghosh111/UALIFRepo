@@ -1,4 +1,3 @@
-model_1,model_2,spearman_correlation,p_value
-single_primary_lpri,equal_weight_lpri,0.8869490069303447,0.0
-single_primary_lpri,pca_lpri,0.8932415919928035,0.0
-equal_weight_lpri,pca_lpri,0.9953432374937898,0.0
+version https://git-lfs.github.com/spec/v1
+oid sha256:afff62a7a43acc052f8eb793a0edcccc5b12aaf0beb846ec5369b0d1157ea551
+size 212

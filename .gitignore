@@ -1,7 +1,4 @@
-# Large UALIF outputs
-dataset/processed/ualif_learner_recommendations.csv
-dataset/processed/ualif_xai_explanations.csv
-dataset/raw/oulad/studentVle.csv
+
 
 # Virtual environments
 ualif_env/

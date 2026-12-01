@@ -1,2 +1,3 @@
-learner_count,pooled_spearman_rho,p_value,confidence_level,confidence_interval_lower,confidence_interval_upper,successful_bootstrap_iterations
-19275,0.12279970132974591,1.1970468876897141e-65,95%,0.10987911370649896,0.1374942225337444,1000
+version https://git-lfs.github.com/spec/v1
+oid sha256:e2a92b4894fa6da90d73bbc234c26ad2c124ec2967d508e9cd714834f53f80dd
+size 242

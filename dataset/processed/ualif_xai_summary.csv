@@ -1,9 +1,3 @@
-metric,value
-Total learner contexts,32593
-LPI scores available,25820
-LPrI scores available,21385
-LEI scores available,29228
-LCI scores available,23285
-All four indices available,21359
-Partial index availability,7919
-No index available,3315
+version https://git-lfs.github.com/spec/v1
+oid sha256:19858cf16ab370b85dbee231222d092b1435d7a00b90497be97a0596dba2f29a
+size 249

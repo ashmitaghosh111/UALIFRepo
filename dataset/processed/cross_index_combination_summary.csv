@@ -1,9 +1,3 @@
-available_indices,learner_context_count,percentage
-LPI + LPrI + LEI + LCI,21359,65.53
-LEI,3458,10.61
-NO_INDEX_AVAILABLE,3315,10.17
-LPI + LEI,2521,7.73
-LPI + LEI + LCI,1890,5.8
-LPI + LPrI + LCI,26,0.08
-LPI,14,0.04
-LPI + LCI,10,0.03
+version https://git-lfs.github.com/spec/v1
+oid sha256:e2989fe0875eec7ba4231c0dac225c89ab03df290eee9d29e59f694044dd3460
+size 240

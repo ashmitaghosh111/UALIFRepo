@@ -1,7 +1,3 @@
-minimum_interactions,eligible_contexts,eligible_top_quartile,restricted_full_top_quartile,common_top_quartile_contexts,top_quartile_overlap_percentage
-1,29228,7307,7307,7307,100.0
-5,28547,7137,7307,7137,100.0
-10,27977,6995,7307,6995,100.0
-25,26624,6656,7307,6656,100.0
-50,24764,6191,7307,6191,100.0
-100,21544,5386,7305,5386,100.0
+version https://git-lfs.github.com/spec/v1
+oid sha256:43020e57568fb92b05023fbbd41200081cd75ddb5781b8fa156cb54d41dfbf1a
+size 337

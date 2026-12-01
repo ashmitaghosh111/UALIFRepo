@@ -1,6 +1,3 @@
-scenario,baseline_top_quartile,scenario_top_quartile,common_contexts,overlap_percentage
-Scenario A - Volume Emphasis,7307,7307,6779,92.77405227863692
-Scenario B - Balanced Volume Breadth,7307,7307,7054,96.53756671684685
-Scenario C - Evenness Emphasis,7307,7307,7033,96.2501710688381
-Scenario D - Equal Weight,7307,7307,7307,100.0
-Scenario E - Strong Volume Emphasis,7307,7307,6480,88.68208567127412
+version https://git-lfs.github.com/spec/v1
+oid sha256:d11a6a05155552900b4c18ce5732b80f6e019c1bae432a30dc9f9a787cbf2df1
+size 405

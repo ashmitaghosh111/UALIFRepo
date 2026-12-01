@@ -1,9 +1,3 @@
-,distinct_day_transitions,mean_absolute_change,change_std,mean_performance_change,improvement_percentage,decline_percentage,unchanged_percentage
-count,23285.0,23285.0,21385.0,23285.0,23285.0,23285.0,23285.0
-mean,4.355,19.482,24.604,-2.257,46.635,53.364,0.001
-std,2.11,10.976,13.205,11.498,23.435,23.436,0.164
-min,1.0,0.005,0.005,-99.106,0.0,0.0,0.0
-25%,3.0,11.856,15.163,-6.559,33.333,40.0,0.0
-50%,4.0,17.777,22.8,-1.387,50.0,50.0,0.0
-75%,6.0,25.121,32.098,2.968,60.0,66.667,0.0
-max,13.0,99.106,127.897,81.326,100.0,100.0,25.0
+version https://git-lfs.github.com/spec/v1
+oid sha256:fef263713fb151cf9c188de22555c15783f0219ef5a7378781aa4cfcdfcdf925
+size 536
